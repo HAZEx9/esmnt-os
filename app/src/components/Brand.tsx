@@ -1,28 +1,8 @@
 // ESMNT OS · built on Quasar by Haze
-import { useId, useSyncExternalStore } from 'react'
+import { useId } from 'react'
 import { LOCKUP_WORD_D, LOCKUP_WORD_TRANSFORM, SYMBOL_D, SYMBOL_VIEWBOX, WORDMARK_D, WORDMARK_VIEWBOX } from '../brand/artwork'
 
 const VIOLET = '#9D7BFF'
-
-/* true when the person asked their device for less motion. The CSS turns every animation off by
-   itself; this only keeps the orbiting sparks (SVG animateMotion, which CSS can't stop) out. */
-const reduceQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null
-function useReducedMotion() {
-  return useSyncExternalStore(
-    cb => { reduceQuery?.addEventListener('change', cb); return () => reduceQuery?.removeEventListener('change', cb) },
-    () => reduceQuery?.matches ?? false,
-    () => false,
-  )
-}
-
-/* Three electron orbits round the star, tilted like an atom. Each spark rides its orbit with
-   animateMotion (it follows the ellipse exactly, in every browser, with no layout work). */
-const ORBITS = [
-  { tilt: -32, rx: 150, ry: 54, dur: 3.1, begin: 0 },
-  { tilt: 30, rx: 150, ry: 54, dur: 3.9, begin: -1.3 },
-  { tilt: 90, rx: 160, ry: 46, dur: 4.7, begin: -2.6 },
-]
-const orbitPath = (rx: number, ry: number) => `M${-rx} 0A${rx} ${ry} 0 1 1 ${rx} 0A${rx} ${ry} 0 1 1 ${-rx} 0Z`
 
 type Play = '' | 'intro' | 'load' | 'swoosh' | 'live'
 
@@ -44,25 +24,9 @@ export function BrandMark({ className = '', play = '', onEnd }: { className?: st
 }
 
 /* The drawing inside a BrandMark, shared with the lockup (which nests it in its own svg). */
-function StarParts({ play }: { play: Play }) {
-  const still = useReducedMotion()
-  const sparks = !still && (play === 'intro' || play === 'load' || play === 'live')
+function StarParts(_: { play: Play }) {
   return (
     <>
-      <g className="borbits">
-        {ORBITS.map((o, i) => (
-          <g key={i} transform={`rotate(${o.tilt})`} className={`borbit o${i}`}>
-            <path className="bring" d={orbitPath(o.rx, o.ry)} pathLength={1} fill="none" stroke={VIOLET} />
-            {sparks && (
-              <g className="bspark">
-                <circle r="16" fill={VIOLET} opacity=".28" />
-                <circle r="6.5" fill="#fff" />
-                <animateMotion dur={`${o.dur}s`} begin={`${o.begin}s`} repeatCount="indefinite" path={orbitPath(o.rx, o.ry)} />
-              </g>
-            )}
-          </g>
-        ))}
-      </g>
       <path className="bglow" d={SYMBOL_D} fill={VIOLET} />
       <g className="bstar">
         <circle r="170" fill="none" />
