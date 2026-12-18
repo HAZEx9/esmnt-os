@@ -138,7 +138,7 @@
 .sxring.r2 { animation: sxpulse 4s ease-out infinite 1.33s; }
 .sxring.r3 { animation: sxpulse 4s ease-out infinite 2.66s; }
 @keyframes sxpulse { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
-.sxlock { width: 220px; margin: 0 0 26px; }
+.sxlock { width: 300px; margin: 0 0 30px; }
 
 .sxcard { max-width: 420px; margin: 0; padding: 34px 32px 28px; border-radius: 22px; position: relative;
   background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
@@ -164,7 +164,7 @@
   .signin.sx { grid-template-columns: none; }
   .sxhero { width: 128px; height: 128px; }
   .sxhero .sxstar { width: 84px; height: 84px; }
-  .sxlock { width: 180px; margin-bottom: 20px; }
+  .sxlock { width: 220px; margin-bottom: 22px; }
   .sxcard { padding: 26px 20px 22px; }
 }
 @media (prefers-reduced-motion: reduce) {

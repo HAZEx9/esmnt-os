@@ -4,7 +4,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router'
 import { twoStep } from '../lib/twoStep'
 import { supabase } from '../lib/supabase'
 import { useMe } from '../lib/auth'
-import { BrandMark, EsmntOsLockup } from '../components/Brand'
+import { EsmntOsLockup } from '../components/Brand'
 import { BRAND } from '../brand/brand'
 import { LoadingPage } from '../components/LoadingPage'
 import { HOME } from '../layout/nav'
@@ -116,10 +116,6 @@ export function Login() {
         <span className="sxstars" /><span className="sxfloor" />
       </div>
       <div className="sxstage">
-        <div className="sxhero" aria-hidden="true">
-          <span className="sxring r1" /><span className="sxring r2" /><span className="sxring r3" />
-          <BrandMark key={markRun} className={`sxstar${markRun ? '' : ' qwait'}`} play="intro" />
-        </div>
         <EsmntOsLockup key={`l${markRun}`} className={`signlock sxlock${markRun ? '' : ' qwait'}`} symbol={false} play="intro" />
         <form className="signcard sxcard" onSubmit={submit} noValidate>
           {body}
