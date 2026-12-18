@@ -3,7 +3,7 @@
 # which copies app/dist next to this file and runs `gcloud run deploy --source`.
 
 # Hash the built page's inline scripts into the Content-Security-Policy (csp.mjs).
-FROM node:22-alpine AS headers
+FROM node:25-alpine AS headers
 WORKDIR /w
 COPY csp.mjs ./
 COPY dist/index.html dist/index.html
