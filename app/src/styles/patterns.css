@@ -1,0 +1,81 @@
+/* Quasar · designed and built by Haze */
+/* Shared patterns every page uses: the page header and its toolbar, tables, cards, notes and
+   empty states. One look for each, so pages read alike.
+
+   Scoped under .stage on purpose: page stylesheets load after this one (with their page), and
+   the extra class keeps these rules ahead of the older per-page ones they replace. */
+
+/* ---- page header: the title on its own line, then a toolbar of filters and actions,
+   with the page's figures pushed to the right ---- */
+.stage .tbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: var(--s5); }
+.stage .tbar > .tdayhead { flex: 1 0 100%; }
+.stage .tdayhead b { display: block; font-size: var(--fs-xl); font-weight: 600; letter-spacing: -.011em; }
+.stage .tdayhead small { margin-top: 4px; font-size: var(--fs-md); color: var(--mute); }
+.stage .tchips { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.stage .chip {
+  display: inline-flex; align-items: baseline; gap: 6px; min-height: 32px; padding: 5px 12px;
+  border-radius: var(--radius-sm); background: var(--chrome); border: 1px solid var(--line);
+  font-size: var(--fs-sm); color: var(--mute); white-space: nowrap;
+}
+.stage .chip b { font-size: var(--fs-md); font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.stage .chip.good b { color: var(--ok); } .stage .chip.warn b { color: var(--miss); } .stage .chip.bad b { color: var(--bad); }
+
+/* section titles inside a page */
+.stage .eyebrow { display: block; margin: var(--s6) 0 var(--s3); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text); }
+
+/* ---- tables: a framed surface, a quiet header band, roomy rows that light up on hover,
+   figures right-aligned, and an empty table shown as an empty state rather than a cramped row ---- */
+.stage .tscroll { border-radius: var(--radius); }
+.stage table.tsheet {
+  width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-md);
+  background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.stage table.tsheet th {
+  padding: 10px 16px; text-align: left; white-space: nowrap;
+  font-size: var(--fs-xs); font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--mute);
+  background: var(--ink); border-bottom: 1px solid var(--line);
+}
+.stage table.tsheet thead tr:first-child th:first-child { border-top-left-radius: calc(var(--radius) - 1px); }
+.stage table.tsheet thead tr:first-child th:last-child { border-top-right-radius: calc(var(--radius) - 1px); }
+.stage table.tsheet td { padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+.stage table.tsheet tbody tr:last-child td { border-bottom: 0; }
+.stage table.tsheet tbody td { transition: background-color var(--t-fast) var(--ease); }
+.stage table.tsheet tbody tr:hover td { background-color: color-mix(in srgb, var(--raise) 65%, transparent); }
+.stage table.tsheet th.num, .stage table.tsheet td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.stage table.tsheet tfoot td { background: var(--ink); font-weight: 600; border-top: 1px solid var(--line); border-bottom: 0; }
+.stage table.tsheet tfoot tr:last-child td:first-child { border-bottom-left-radius: calc(var(--radius) - 1px); }
+.stage table.tsheet tfoot tr:last-child td:last-child { border-bottom-right-radius: calc(var(--radius) - 1px); }
+/* rows you type into (the timesheet's times) stay tighter: the fields bring their own height */
+.stage table.tsheet tr:has(input) td { padding-top: 5px; padding-bottom: 5px; }
+/* nothing to list: the one cell spanning every column becomes a calm empty state */
+.stage table.tsheet tbody td[colspan]:only-child { padding: 36px 16px; text-align: center; white-space: normal; color: var(--mute); }
+.stage table.tsheet tbody tr:hover td[colspan]:only-child { background-color: transparent; }
+
+/* ---- cards: one surface, one padding, a quiet label over a strong figure ---- */
+.stage .bal, .stage .setcard, .stage .ldcard, .stage .pnlcard {
+  padding: var(--s4); background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.stage .bal b { display: block; font-size: var(--fs-sm); font-weight: 500; color: var(--mute); }
+.stage .bal .big { margin: 6px 0 4px; font-size: var(--fs-2xl); font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.stage .bal small { font-size: var(--fs-sm); line-height: 1.5; }
+.stage .bal cite { margin-top: 8px; font-size: var(--fs-xs); color: var(--mute); }
+.stage .ldcard:hover { border-color: var(--hair); }
+.stage .ldcard b { font-size: var(--fs-md); font-weight: 600; }
+.stage .ldcard small { margin-top: 4px; font-size: var(--fs-sm); }
+/* a card's footer wraps whole pieces onto a new line rather than squeezing them letter by letter */
+.stage .ldmeta { flex-wrap: wrap; row-gap: 8px; margin-top: 12px; }
+.stage .ldmeta > * { white-space: nowrap; }
+
+/* ---- notes and explanations: a quiet panel with a rule on the left; several in a row read as one ---- */
+.stage .tnote {
+  max-width: 82ch; margin: var(--s5) 0 0; padding: 4px 0 4px 14px;
+  border-left: 2px solid var(--hair); font-size: var(--fs-sm); line-height: 1.65; color: var(--mute);
+}
+.stage .tnote + .tnote { margin-top: 0; padding-top: 8px; }
+.stage .tnote b { color: var(--text); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .stage .tchips { margin-left: 0; }
+  .stage table.tsheet th, .stage table.tsheet td { padding-left: 12px; padding-right: 12px; }
+}

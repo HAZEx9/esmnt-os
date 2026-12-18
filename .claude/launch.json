@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "quasar-app",
+      "runtimeExecutable": "C:/Program Files/nodejs/node.exe",
+      "runtimeArgs": ["app/node_modules/vite/bin/vite.js", "app", "--port", "5173", "--strictPort"],
+      "port": 5173
+    },
+    {
+      "name": "quasar-demo",
+      "runtimeExecutable": "C:/Program Files/nodejs/node.exe",
+      "runtimeArgs": ["app/node_modules/vite/bin/vite.js", "app", "--mode", "demo", "--port", "5175", "--strictPort"],
+      "port": 5175
+    },
+    {
+      "name": "jo-legacy",
+      "runtimeExecutable": "cmd.exe",
+      "runtimeArgs": ["/c", "cd /d C:\\Users\\HAZE\\Documents\\jo-legacy && node node_modules\\vite\\bin\\vite.js --port 5180 --strictPort"],
+      "port": 5180
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "origin": [
+      "https://quasar-924179754878.us-central1.run.app",
+      "https://quasars.app",
+      "http://localhost:5173"
+    ],
+    "method": ["GET", "PUT", "HEAD"],
+    "responseHeader": ["Content-Type", "Content-Length", "x-goog-if-generation-match", "x-goog-content-length-range"],
+    "maxAgeSeconds": 3600
+  }
+]

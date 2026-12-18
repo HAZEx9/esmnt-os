@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- ESMNT OS · built on Quasar by Haze -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ESMNT OS</title>
+    <meta name="description" content="ESMNT OS: run ESMNT and every ESMNT product from one place." />
+    <meta name="author" content="Haze" />
+    <meta name="designer" content="Haze" />
+    <meta name="generator" content="ESMNT OS, built on Quasar by Haze" />
+    <meta name="theme-color" content="#0E1116" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      /* set the theme before first paint so there is no flash */
+      try { document.documentElement.dataset.theme = localStorage.getItem('quasar:theme') === 'light' ? 'light' : 'dark' } catch (e) { document.documentElement.dataset.theme = 'dark' }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

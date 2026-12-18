@@ -1,0 +1,8 @@
+{
+  "name": "quasar-jobs",
+  "private": true,
+  "type": "module",
+  "description": "Quasar - scheduled jobs (data retention)",
+  "engines": { "node": ">=22" },
+  "dependencies": { "pg": "^8.16.0" }
+}

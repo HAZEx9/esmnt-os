@@ -1,0 +1,111 @@
+/* Quasar · designed and built by Haze */
+/* Design tokens. Neutral and flat: near-black greys (dark, the default) or white and soft
+   grey (light, from Admin › Appearance), Sparkle Orbit violet and cyan accents, and colour kept for meaning -
+   status, and the charts. One typeface, one scale of sizes, three corner radii.
+
+   Every text pairing below was checked for 4.5:1 (small text) against the surfaces it sits
+   on: --text, --mute, --accent and the status colours on --bg, --chrome and --raise, and
+   --btn-text on --primary. --c-it is the charts' own blue. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --signed: 'ESMNT OS, built on Quasar by Haze';
+  --font-body: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-head: var(--font-body);
+
+  /* type: captions 12, meta 13, body 14, section 16, page title 20, figures 24 / 30 */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 30px;
+
+  /* corners: small parts (chips, inputs), controls and cards, large panels */
+  --r-sm: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+
+  /* spacing steps */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+
+  --barh: 56px;
+  --sidew: 248px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121214;
+  --stage: #121214;
+  --rail: #161619;        /* sidebar */
+  --chrome: #1C1C20;      /* cards, panels, menus */
+  --raise: #232327;       /* inputs, hover */
+  --ink: #202024;         /* quiet fills: chips, table heads */
+  --track: #2A2A30;       /* bar tracks, disabled */
+  --line: #2C2C32;        /* borders */
+  --hair: #3D3D45;        /* stronger borders, dashed outlines */
+  --text: #FFFFFF;
+  --mute: #A1A1AA;
+  --new: #A1A1AA;
+  --accent: #A98BFF;      /* ESMNT violet: links, focus, selection, indicators */
+  --accent2: var(--accent);
+  --primary: #7357F6;     /* ESMNT violet, deepened: filled buttons, white text on it (4.5:1) */
+  --btn-text: #FFFFFF;
+  --focus: #A98BFF;
+  --ok: #4CC38A;
+  --miss: #E3AA45;
+  --bad: #F07167;
+  /* chart and category hues, used as small marks only */
+  /* one hue per group, spread round the wheel so no two are alike */
+  --c-products: #C4B0FF;
+  --c-books: #F2B84B;
+  --c-hr: #4ADE80;
+  --c-it: #38BDF8;
+  --c-ops: #FB8C3C;
+  --c-sales: #A78BFA;
+  --c-comms: #F472B6;
+  --c-games: #2DD4BF;
+  --badge: #E5484D;
+  --grad: var(--primary);
+  --shadow: 0 12px 32px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .04);
+  --scroll: #34373D;       /* scrollbar thumb, and on hover */
+  --scroll-hover: #4C5058;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F6F9;
+  --stage: #F6F6F9;
+  --rail: #FBFBFD;
+  --chrome: #FFFFFF;
+  --raise: #EEEEF3;
+  --ink: #EEEEF3;
+  --track: #E8E9EC;
+  --line: #E4E5E9;
+  --hair: #CFD1D7;
+  --text: #17171C;
+  --mute: #5B5B66;
+  --new: #5B5B66;
+  --accent: #5B3FD9;      /* ESMNT violet, deepened so it reads as text on white and grey */
+  --accent2: var(--accent);
+  --primary: #6246E5;
+  --btn-text: #FFFFFF;
+  --focus: #6246E5;
+  --ok: #187A4C;
+  --miss: #8F6100;
+  --bad: #C2372B;
+  --c-products: #6D4FE0;
+  --c-books: #A16207;
+  --c-hr: #15803D;
+  --c-it: #0369A1;
+  --c-ops: #C2410C;
+  --c-sales: #6D28D9;
+  --c-comms: #BE185D;
+  --c-games: #0F766E;
+  --badge: #D93A3F;
+  --grad: var(--primary);
+  --shadow: 0 10px 30px rgba(17, 18, 22, .12), 0 0 0 1px rgba(17, 18, 22, .05);
+  --scroll: #CFD1D7;
+  --scroll-hover: #A8ACB5;
+}

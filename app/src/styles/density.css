@@ -1,0 +1,15 @@
+/* Quasar · designed and built by Haze */
+/* Compact density: every screen drawn at 85%, the same as zooming the browser out a step
+   or two. Text, spacing, controls, icons and pictures all shrink together, so nothing
+   falls out of proportion. Change --ui-scale to tune it (1 = the original size); take this
+   file's import out of main.tsx to undo it.
+
+   Viewport units (vh, vw) are scaled too, which only makes a few dialogs' maximum heights
+   a little shorter; full-screen parts use position: fixed with inset: 0 and still fill the
+   window. Phones keep the full size, where touch targets need it. */
+
+:root { --ui-scale: .85; }
+
+@media (min-width: 761px) {
+  html { zoom: var(--ui-scale); }
+}

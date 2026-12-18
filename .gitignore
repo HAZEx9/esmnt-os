@@ -1,0 +1,18 @@
+dist/
+.DS_Store
+__pycache__/
+
+# Secrets for moving data to Google Cloud: never commit.
+.env.migrate
+*.secret
+node_modules/
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+service-account*.json
+*-credentials.json
+# local work files: source bundles, logs and patches
+.claude/*.tgz
+.claude/*.log

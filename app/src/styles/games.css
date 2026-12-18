@@ -1,0 +1,112 @@
+/* Quasar · designed and built by Haze */
+/* Mini-games: one frame for all of them (title, score, best, buttons, how to play), the
+   chess board, the word puzzle's tiles and keyboard, and the canvas games. */
+
+.gamehead { display: flex; align-items: flex-end; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s4); }
+.gametitle { flex: 1; min-width: 220px; }
+.gametitle h1 { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -.01em; }
+.gametitle p { margin: 4px 0 0; color: var(--mute); font-size: var(--fs-md); }
+.gamestats { display: flex; gap: 8px; }
+.gstat { min-width: 84px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--chrome); }
+.gstat span { display: block; font-size: var(--fs-xs); color: var(--mute); }
+.gstat b { display: block; font-size: var(--fs-xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+.gameacts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.gamebody { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--s4); align-items: start; }
+.gamestage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
+.gamestage canvas { display: block; max-width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--ink);
+  touch-action: none; image-rendering: auto; }
+.gamehelp { padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--chrome); font-size: var(--fs-sm); line-height: 1.6; color: var(--mute); }
+.gamehelp h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: var(--fs-md); color: var(--text); }
+.gamehelp h2 .ic { width: 16px; height: 16px; }
+.gamehelp p { margin: 0 0 8px; }
+.gamehelp ul { margin: 0 0 8px; padding-left: 18px; }
+.gkbd { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px;
+  background: var(--ink); color: var(--text); font: 600 11px/18px var(--font-body); text-align: center; }
+
+.goverlay { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 16px; border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg) 62%, transparent); backdrop-filter: blur(3px); animation: fade var(--t-mid) var(--ease) both; }
+.gocard { max-width: 320px; padding: 22px 24px; text-align: center; border: 1px solid var(--line); border-radius: var(--radius); background: var(--chrome);
+  box-shadow: var(--shadow); animation: rise var(--t-mid) var(--ease) both; }
+.gocard h2 { margin: 0 0 6px; font-size: var(--fs-xl); }
+.gocard p { margin: 0 0 16px; color: var(--mute); font-size: var(--fs-md); line-height: 1.5; }
+
+.touchpad { display: none; gap: 8px; width: 100%; max-width: 520px; }
+.touchpad button { flex: 1; min-height: 56px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--chrome); color: var(--text);
+  font: inherit; font-size: var(--fs-lg); font-weight: 600; touch-action: none; user-select: none; -webkit-user-select: none; }
+.touchpad button.wide { flex: 2; }
+.touchpad button:active { background: var(--raise); }
+@media (hover: none) and (pointer: coarse) { .touchpad { display: flex; } }
+
+/* ---------------------------------------------------------------- chess */
+.chesswrap { display: grid; grid-template-columns: max-content minmax(200px, 240px); gap: var(--s4); align-items: start; width: 100%; }
+.board { --sq: min(72px, calc((100vw - 120px) / 8)); display: grid; grid-template-columns: repeat(8, var(--sq)); grid-template-rows: repeat(8, var(--sq));
+  width: max-content; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); user-select: none; }
+.board.flip { transform: rotate(180deg); }
+.board.flip .sq > * { transform: rotate(180deg); }
+.sq { position: relative; display: grid; place-items: center; border: 0; padding: 0; cursor: pointer; font: inherit;
+  background: #DCE3F0; }                         /* a light and a dark square that read the same in either theme */
+.sq.dark { background: #6F86B3; }
+.sq.sel { box-shadow: inset 0 0 0 3px var(--miss); }
+.sq.last::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--miss) 24%, transparent); }
+.sq.check::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, color-mix(in srgb, var(--bad) 70%, transparent) 0%, transparent 70%); }
+.sq .dot { position: absolute; width: 26%; height: 26%; border-radius: 50%; background: rgba(20, 28, 48, .32); }
+.sq .ring { position: absolute; inset: 6%; border-radius: 50%; border: 4px solid rgba(20, 28, 48, .32); }
+.sq .coord { position: absolute; left: 4px; bottom: 2px; font-size: 10px; font-weight: 700; color: #3B4A68; }
+.sq.dark .coord { color: #E4EAF5; }
+.pc { position: relative; z-index: 1; width: 82%; height: 82%; transition: transform var(--t-fast) var(--ease); }
+.sq:hover .pc { transform: scale(1.05); }
+.pc .body { stroke-width: 1.6; stroke-linejoin: round; }
+.pc.w .body { fill: #F4F5F8; stroke: #23262E; }
+.pc.b .body { fill: #23262E; stroke: #C9CDD6; }
+.chessside { display: flex; flex-direction: column; gap: 10px; }
+.chessstatus { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--chrome); font-size: var(--fs-md); }
+.chessstatus b { display: block; }
+.chessstatus small { color: var(--mute); font-size: var(--fs-xs); }
+.chessstatus.check { border-color: color-mix(in srgb, var(--bad) 50%, var(--line)); }
+.movelist { max-height: 300px; overflow-y: auto; margin: 0; padding: 8px 10px; list-style: none; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--chrome); font: 500 var(--fs-sm)/1.8 var(--font-mono, ui-monospace, monospace); counter-reset: mv; }
+.movelist li { display: grid; grid-template-columns: 28px 1fr 1fr; }
+.movelist li::before { counter-increment: mv; content: counter(mv) '.'; color: var(--mute); }
+.captured { display: flex; flex-wrap: wrap; gap: 2px; min-height: 22px; }
+.captured .pc { width: 20px; height: 20px; }
+.promo { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 60%, transparent); }
+.promo div { display: flex; gap: 6px; padding: 10px; border-radius: var(--radius); background: var(--chrome); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.promo button { width: 64px; height: 64px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.promo button:hover { border-color: var(--accent); }
+.promo .pc { width: 52px; height: 52px; }
+
+/* ---------------------------------------------------------------- letterlock */
+.ll { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+.llgrid { display: grid; grid-template-rows: repeat(6, 1fr); gap: 6px; }
+.llrow { display: grid; grid-template-columns: repeat(5, 58px); gap: 6px; }
+.llrow.shake { animation: llshake 360ms var(--ease); }
+@keyframes llshake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.tile { display: grid; place-items: center; height: 58px; border: 2px solid var(--line); border-radius: 10px; background: var(--chrome);
+  font-size: 26px; font-weight: 700; text-transform: uppercase; color: var(--text); }
+.tile.filled { border-color: color-mix(in srgb, var(--text) 40%, var(--line)); animation: llpop 120ms var(--ease); }
+@keyframes llpop { 50% { transform: scale(1.08); } }
+.tile.hit, .tile.near, .tile.out { animation: llflip 420ms var(--ease) both; color: #fff; border-color: transparent; }
+.tile.hit { background: var(--ok); }
+.tile.near { background: var(--miss); }
+.tile.out { background: color-mix(in srgb, var(--mute) 45%, var(--ink)); }
+@keyframes llflip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+.llkeys { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 520px; }
+.llkeys div { display: flex; gap: 5px; justify-content: center; }
+.llkeys button { flex: 1; max-width: 46px; min-height: 52px; border: 0; border-radius: 8px; background: var(--raise); color: var(--text);
+  font: inherit; font-size: var(--fs-md); font-weight: 600; text-transform: uppercase; cursor: pointer; transition: background-color var(--t-fast); }
+.llkeys button.wide { max-width: 72px; font-size: var(--fs-xs); }
+.llkeys button.hit { background: var(--ok); color: #fff; }
+.llkeys button.near { background: var(--miss); color: #fff; }
+.llkeys button.out { background: var(--ink); color: color-mix(in srgb, var(--mute) 60%, transparent); }   /* ruled out: fades back */
+.llmsg { min-height: 24px; font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .gamebody { grid-template-columns: minmax(0, 1fr); }
+  .chesswrap { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .chessside { width: 100%; max-width: 576px; }
+}
+@media (max-width: 520px) {
+  .llrow { grid-template-columns: repeat(5, 50px); }
+  .tile { height: 50px; font-size: 22px; }
+}

@@ -1,0 +1,96 @@
+# Quasar API on Cloud Run: the gateway (takes the traffic) and PostgREST beside it.
+# Deploy: gcloud run services replace gcp/api/service.yaml --region us-central1 --project software-flair
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: quasar-api
+  labels:
+    app: quasar
+  annotations:
+    run.googleapis.com/launch-stage: BETA
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: '0'
+        autoscaling.knative.dev/maxScale: '3'
+        run.googleapis.com/cloudsql-instances: software-flair:us-central1:quasar-db-us
+        run.googleapis.com/container-dependencies: '{"gateway":["postgrest"]}'
+    spec:
+      serviceAccountName: quasar-api@software-flair.iam.gserviceaccount.com
+      containerConcurrency: 200
+      timeoutSeconds: 3600
+      containers:
+        - name: gateway
+          image: us-central1-docker.pkg.dev/software-flair/cloud-run-source-deploy/quasar-api:v7
+          ports:
+            - containerPort: 8080
+          env:
+            - name: GOOGLE_CLOUD_PROJECT
+              value: software-flair
+            - name: FILES_BUCKET
+              value: software-flair-quasar-files-us
+            # The only pages allowed to call the API from a browser (CORS), comma separated.
+            # Add http://localhost:5173 here only while developing against the live API.
+            - name: APP_ORIGINS
+              value: https://quasars.app,https://quasar-924179754878.us-central1.run.app
+            # Two-step sign-in is required for every login. 'false' only in an emergency.
+            - name: MFA_REQUIRED
+              value: 'true'
+            - name: DB_HOST
+              value: /cloudsql/software-flair:us-central1:quasar-db-us
+            # the API's own limited database role (migration 20261208130000), not postgres
+            - name: DB_USER
+              value: quasar_gateway
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: quasar-gateway-db-password, key: latest }
+            - name: LIVE_SETUP
+              value: 'false'
+            - name: PGRST_JWT_SECRET
+              valueFrom:
+                secretKeyRef: { name: quasar-jwt-secret, key: latest }
+            # Website intake (intake.mjs): the sites allowed to send forms, comma separated,
+            # and the salt that hashes sender IPs for the rate limits.
+            - name: INTAKE_ORIGINS
+              value: https://jo-legacy.com,https://www.jo-legacy.com
+            - name: INTAKE_SALT
+              valueFrom:
+                secretKeyRef: { name: quasar-intake-salt, key: latest }
+            # Optional bot check: a reCAPTCHA Enterprise score key in software-flair. Empty: off.
+            - name: RECAPTCHA_SITE_KEY
+              value: 6LfjhkEuAAAAAEWDC7Y4YvEx3IpIOZYCgmFjjVJK
+          resources:
+            limits: { cpu: '1', memory: 512Mi }
+        - name: postgrest
+          image: docker.io/postgrest/postgrest:v16.7
+          env:
+            - name: PGRST_SERVER_HOST
+              value: "*4"
+            - name: PGRST_SERVER_PORT
+              value: '3000'
+            - name: PGRST_DB_SCHEMAS
+              value: public
+            - name: PGRST_DB_ANON_ROLE
+              value: anon
+            - name: PGRST_DB_POOL
+              value: '5'
+            - name: PGRST_JWT_AUD
+              value: authenticated
+            - name: PGRST_ADMIN_SERVER_PORT
+              value: '3001'
+            # No schema description for callers: the app never needs it, and it maps the database.
+            - name: PGRST_OPENAPI_MODE
+              value: disabled
+            - name: PGRST_DB_URI
+              valueFrom:
+                secretKeyRef: { name: quasar-pgrst-db-uri, key: latest }
+            - name: PGRST_JWT_SECRET
+              valueFrom:
+                secretKeyRef: { name: quasar-jwt-secret, key: latest }
+          resources:
+            limits: { cpu: '1', memory: 256Mi }
+          startupProbe:
+            httpGet: { path: /ready, port: 3001 }
+            periodSeconds: 2
+            failureThreshold: 30

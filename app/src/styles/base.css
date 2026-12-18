@@ -1,0 +1,140 @@
+/* Quasar · designed and built by Haze */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  font-feature-settings: "cv11", "ss01";   /* Inter's plainer 1 and a, easier to read in figures */
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; letter-spacing: -.011em; line-height: 1.25; margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); text-underline-offset: 2px; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+/* Scrollbars: a 4px rounded thumb in the theme's border grey on a clear track, in a 6px gutter,
+   so a scrolling panel reads as part of the page rather than the browser's chrome. Chrome,
+   Edge and Safari take the -webkit- rules (the standard properties would override them and
+   cannot go below "thin"); Firefox, which has no -webkit- scrollbars, takes "thin". */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 999px; border: 1px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-hover); border-width: 0; }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; }
+}
+/* amounts and times line up in columns and never break across lines */
+.num, time, td.ro { font-variant-numeric: tabular-nums; }
+
+/* For anyone who has asked their device for less motion: no spins, slides or pulses. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ---- buttons: filled (the one main action), ghost (secondary), danger, mini ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer;
+  background: var(--primary); color: var(--btn-text);
+  font-size: var(--fs-md); font-weight: 500; line-height: 1; white-space: nowrap;
+  transition: background-color .15s, border-color .15s, color .15s, opacity .15s;
+}
+.btn:hover { background: color-mix(in srgb, var(--primary) 88%, #000000); }   /* darker, so white text keeps its contrast */
+.btn:active { background: color-mix(in srgb, var(--primary) 78%, #000000); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn.ghost:hover { background: var(--raise); border-color: var(--hair); }
+.btn.danger { background: transparent; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.btn.danger:hover { background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.btn.mini { min-height: 28px; padding: 0 10px; font-size: var(--fs-sm); border-radius: var(--r-sm); }
+
+/* ---- fields ---- */
+.field { display: block; margin-bottom: var(--s3); }
+.field > span { display: block; font-size: var(--fs-sm); font-weight: 500; color: var(--mute); margin-bottom: 6px; }
+.field input, .field select, .field textarea, .input {
+  width: 100%; min-height: 36px; padding: 7px 10px; border-radius: var(--radius-sm);
+  background: var(--raise); border: 1px solid var(--line); color: var(--text); font-size: var(--fs-md);
+}
+.field input:hover, .field select:hover, .field textarea:hover, .input:hover { border-color: var(--hair); }
+.field input:focus, .field select:focus, .field textarea:focus, .input:focus {
+  outline: none; border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 20%, transparent);
+}
+
+/* ---- surfaces ---- */
+.card { background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+.muted { color: var(--mute); }
+.eyebrow { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+.page { padding: var(--s5) var(--s6) 48px; margin: 0 24px; }   /* the whole screen, less a small margin each side; a few reading views set their own limit */
+.page-head { display: flex; align-items: flex-end; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s5); }
+.page-head h1 { font-size: var(--fs-xl); flex: 1; min-width: 200px; }
+.page-head p { margin: 4px 0 0; font-size: var(--fs-md); color: var(--mute); }
+@media (max-width: 760px) { .page { padding: var(--s4) var(--s4) 40px; margin: 0 8px; } }
+
+/* toasts: a short stack, bottom centre. ok has a green tick, err a red mark and stays longer,
+   info (something that happened, from the bell) is clickable and goes where it is about. */
+.toasts { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 90;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: min(440px, calc(100vw - 24px)); pointer-events: none; }
+.toast { pointer-events: auto; display: flex; align-items: flex-start; gap: 10px; text-align: left; font: inherit; cursor: pointer;
+  padding: 10px 16px; border: 0; border-radius: var(--radius-sm); font-size: var(--fs-md); font-weight: 500;
+  background: var(--text); color: var(--bg); box-shadow: var(--shadow); max-width: 100%; }
+.toast .tmsg { min-width: 0; }
+.toast .tmsg b { display: block; font-weight: 500; overflow-wrap: anywhere; }
+.toast .tmsg small { display: block; font-size: var(--fs-sm); font-weight: 400; opacity: .75; line-height: 1.4; margin-top: 2px; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.toast .tico { flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; }
+.toast .tico .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.toast.ok .tico { color: var(--ok); }
+.toast.err { box-shadow: var(--shadow), inset 3px 0 0 var(--bad); }
+.toast.err .tico { color: var(--bad); }
+.toast.info { background: var(--chrome); color: var(--text); border: 1px solid var(--line); min-width: 260px; }
+.toast.info .tico { color: var(--accent); }
+.toast.info:hover { background: var(--raise); }
+@media (max-width: 760px) { .toasts { bottom: 84px; } }
+
+/* small pill buttons: pin, mark all read, Saturday toggles */
+.satbtn { font: inherit; font-size: var(--fs-xs); font-weight: 500; min-height: 24px; padding: 2px 10px; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px dashed var(--hair); color: var(--mute); }
+.satbtn:hover { border-style: solid; color: var(--text); }
+.satbtn.on { background: var(--primary); border: 1px solid transparent; color: var(--btn-text); }
+.tpick { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-sm); font-weight: 500; color: var(--mute); }
+.tpick select, .tpick input { font: inherit; font-size: var(--fs-md); font-weight: 400; color: var(--text); min-height: 36px; padding: 6px 10px;
+  background: var(--raise); border: 1px solid var(--line); border-radius: var(--radius-sm); min-width: 160px; }
+
+/* the signed-in person's name across every screen (components/Watermark.tsx): above everything,
+   dialogs included, never in the way of a click, and kept when printing */
+.watermark { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; user-select: none;
+  background-color: var(--text); opacity: .07; -webkit-mask-repeat: repeat; mask-repeat: repeat;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:root[data-theme="light"] .watermark { opacity: .09; }
+
+/* buttons that confirm in place (components/ConfirmButton): the pressed button becomes its own
+   question, then its own answer. No pop-up. */
+.cfwrap { display: contents; }
+.cf.cf-armed { box-shadow: 0 0 0 2px var(--miss) inset; animation: cfpulse 1.2s var(--ease) infinite; }
+.cf.cf-busy { opacity: .75; cursor: progress; }
+.cf.cf-done { box-shadow: 0 0 0 2px var(--ok) inset; }
+.cf.cf-err { box-shadow: 0 0 0 2px var(--bad) inset; }
+.cf .cfmsg { display: inline-flex; align-items: center; gap: 6px; }
+.cf.cf-armed .cfmsg { font-weight: 600; }
+.cf.cf-armed .brkact { color: var(--miss); font-weight: 600; }
+.cf.cf-done .brkact { color: var(--ok); }
+.cf.cf-err .brkname small { color: var(--bad); }
+.cftick { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cfcancel { font: inherit; font-size: var(--fs-sm); font-weight: 500; min-height: 28px; padding: 2px 10px; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px solid var(--hair); color: var(--mute); align-self: center; }
+.cfcancel:hover { color: var(--text); border-color: var(--text); }
+@keyframes cfpulse { 50% { box-shadow: 0 0 0 3px var(--miss) inset; } }
+@media (prefers-reduced-motion: reduce) { .cf.cf-armed { animation: none; } }
+.cfflash { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; color: var(--ok); animation: toastin var(--t-mid) var(--ease) both; }
+.cfflash.cbflash { height: 38px; padding: 0 14px; border-radius: 10px; box-shadow: 0 0 0 2px var(--ok) inset; }
