@@ -45,16 +45,17 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer;
-  background: var(--primary); color: var(--btn-text);
+  background: var(--primary) var(--grad); color: var(--btn-text);
   font-size: var(--fs-md); font-weight: 500; line-height: 1; white-space: nowrap;
-  transition: background-color .15s, border-color .15s, color .15s, opacity .15s;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 30%, transparent);
+  transition: background-color .15s, border-color .15s, color .15s, opacity .15s, filter .15s, box-shadow .15s;
 }
-.btn:hover { background: color-mix(in srgb, var(--primary) 88%, #000000); }   /* darker, so white text keeps its contrast */
-.btn:active { background: color-mix(in srgb, var(--primary) 78%, #000000); }
+.btn:hover { filter: brightness(.9); }   /* darker, so white text keeps its contrast */
+.btn:active { filter: brightness(.8); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn.ghost { background: transparent; box-shadow: none; filter: none; color: var(--text); border-color: var(--line); }
 .btn.ghost:hover { background: var(--raise); border-color: var(--hair); }
-.btn.danger { background: transparent; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.btn.danger { background: transparent; box-shadow: none; filter: none; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
 .btn.danger:hover { background: color-mix(in srgb, var(--bad) 10%, transparent); }
 .btn.mini { min-height: 28px; padding: 0 10px; font-size: var(--fs-sm); border-radius: var(--r-sm); }
 
@@ -72,7 +73,7 @@ a { color: var(--accent); text-underline-offset: 2px; }
 }
 
 /* ---- surfaces ---- */
-.card { background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+.card { background: var(--card, var(--chrome)); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
 .muted { color: var(--mute); }
 .eyebrow { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
 .page { padding: var(--s5) var(--s6) 48px; margin: 0 24px; }   /* the whole screen, less a small margin each side; a few reading views set their own limit */

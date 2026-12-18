@@ -1,16 +1,17 @@
 /* Quasar · designed and built by Haze */
-/* Design tokens. Neutral and flat: near-black greys (dark, the default) or white and soft
-   grey (light, from Admin › Appearance), Sparkle Orbit violet and cyan accents, and colour kept for meaning -
-   status, and the charts. One typeface, one scale of sizes, three corner radii.
+/* Design tokens. Nebula: a deep indigo night (dark, the default) lit by a soft violet and cyan
+   glow behind the page, or white and soft grey (light, from Admin › Appearance); ESMNT violet
+   for accents, and colour kept for meaning - status, and the charts. One typeface (Geist), one
+   scale of sizes, three corner radii.
 
    Every text pairing below was checked for 4.5:1 (small text) against the surfaces it sits
    on: --text, --mute, --accent and the status colours on --bg, --chrome and --raise, and
    --btn-text on --primary. --c-it is the charts' own blue. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
 
 :root {
   --signed: 'ESMNT OS, built on Quasar by Haze';
-  --font-body: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Geist", "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
   --font-head: var(--font-body);
 
   /* type: captions 12, meta 13, body 14, section 16, page title 20, figures 24 / 30 */
@@ -23,36 +24,37 @@
   --fs-3xl: 30px;
 
   /* corners: small parts (chips, inputs), controls and cards, large panels */
-  --r-sm: 6px;
-  --radius-sm: 8px;
-  --radius: 12px;
+  --r-sm: 7px;
+  --radius-sm: 10px;
+  --radius: 16px;
 
   /* spacing steps */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
 
   --barh: 56px;
   --sidew: 248px;
+  --dockh: 76px;          /* the row the floating navbar sits in, on a computer */
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #121214;
-  --stage: #121214;
-  --rail: #161619;        /* sidebar */
-  --chrome: #1C1C20;      /* cards, panels, menus */
-  --raise: #232327;       /* inputs, hover */
-  --ink: #202024;         /* quiet fills: chips, table heads */
-  --track: #2A2A30;       /* bar tracks, disabled */
-  --line: #2C2C32;        /* borders */
-  --hair: #3D3D45;        /* stronger borders, dashed outlines */
-  --text: #FFFFFF;
-  --mute: #A1A1AA;
-  --new: #A1A1AA;
-  --accent: #A98BFF;      /* ESMNT violet: links, focus, selection, indicators */
+  --bg: #08080F;
+  --stage: #0C0B16;
+  --rail: #0E0D18;        /* phone drawer, tab bar */
+  --chrome: #12111D;      /* cards, panels, menus */
+  --raise: #1C1A2B;       /* inputs, hover */
+  --ink: #181726;         /* quiet fills: chips, table heads */
+  --track: #252338;       /* bar tracks, disabled */
+  --line: #24223A;        /* borders */
+  --hair: #37344F;        /* stronger borders, dashed outlines */
+  --text: #F4F2FF;
+  --mute: #A09CBC;
+  --new: #A09CBC;
+  --accent: #B69CFF;      /* ESMNT violet: links, focus, selection, indicators */
   --accent2: var(--accent);
-  --primary: #7357F6;     /* ESMNT violet, deepened: filled buttons, white text on it (4.5:1) */
+  --primary: #6D4BFF;     /* ESMNT violet, deepened: filled buttons, white text on it (4.5:1) */
   --btn-text: #FFFFFF;
-  --focus: #A98BFF;
+  --focus: #B69CFF;
   --ok: #4CC38A;
   --miss: #E3AA45;
   --bad: #F07167;
@@ -67,10 +69,15 @@
   --c-comms: #F472B6;
   --c-games: #2DD4BF;
   --badge: #E5484D;
-  --grad: var(--primary);
-  --shadow: 0 12px 32px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .04);
-  --scroll: #34373D;       /* scrollbar thumb, and on hover */
-  --scroll-hover: #4C5058;
+  --grad: linear-gradient(135deg, #6D4BFF, #3F6BFF);   /* filled buttons: white text holds 4.5:1 across it */
+  --shadow: 0 20px 50px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
+  --glow: radial-gradient(900px 600px at 12% -10%, rgba(124, 92, 255, .26), transparent 60%),
+    radial-gradient(700px 500px at 100% 0%, rgba(34, 211, 238, .12), transparent 60%),
+    radial-gradient(800px 600px at 60% 120%, rgba(236, 72, 153, .09), transparent 60%);
+  --card: linear-gradient(180deg, #151425, #11101B);
+  --dock: rgba(18, 16, 32, .78);
+  --scroll: #2F2C45;       /* scrollbar thumb, and on hover */
+  --scroll-hover: #46426A;
 }
 
 :root[data-theme="light"] {
@@ -104,8 +111,12 @@
   --c-comms: #BE185D;
   --c-games: #0F766E;
   --badge: #D93A3F;
-  --grad: var(--primary);
   --shadow: 0 10px 30px rgba(17, 18, 22, .12), 0 0 0 1px rgba(17, 18, 22, .05);
   --scroll: #CFD1D7;
   --scroll-hover: #A8ACB5;
+  --grad: linear-gradient(135deg, #6246E5, #3F5BE0);
+  --glow: radial-gradient(900px 600px at 12% -10%, rgba(98, 70, 229, .10), transparent 60%),
+    radial-gradient(700px 500px at 100% 0%, rgba(14, 165, 233, .07), transparent 60%);
+  --card: var(--chrome);
+  --dock: rgba(255, 255, 255, .86);
 }

@@ -11,7 +11,7 @@
 .hometop { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: var(--s4); align-items: stretch; margin-bottom: var(--s6); }
 .homestats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-content: start; }
 .hstat { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--chrome); color: var(--text); font: inherit; text-align: left; cursor: pointer;
+  background: var(--card, var(--chrome)); color: var(--text); font: inherit; text-align: left; cursor: pointer;
   transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); animation: rise var(--t-mid) var(--ease) both; }
 .hstat:hover { border-color: var(--hair); transform: translateY(-1px); }
 .hstat span { font-size: var(--fs-sm); color: var(--mute); }
@@ -40,7 +40,7 @@
 /* quick links: big tiles you choose, in your order */
 .pins { margin-bottom: var(--s6); }
 .pingrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s3); }
-.pin { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--chrome); animation: rise var(--t-mid) var(--ease) both;
+.pin { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card, var(--chrome)); animation: rise var(--t-mid) var(--ease) both;
   transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), opacity var(--t-fast); }
 .pin:hover { border-color: color-mix(in srgb, var(--gt) 50%, var(--line)); }
 .pin:not(.add):hover { transform: translateY(-1px); }
