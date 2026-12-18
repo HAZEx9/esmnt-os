@@ -120,7 +120,7 @@ export function AppShell() {
           {/* the mark takes you home (in the phone drawer, it closes the drawer) */}
           <button className="brand brandbtn" aria-label={desk ? 'Home' : 'Close the menu'} title={desk ? 'Home' : 'Close the menu'}
             onClick={() => (desk ? nav(homeFor(me)) : setMenu(false))}>
-            <span className="markspin"><BrandMark key={markRun} play={markRun ? 'intro' : 'live'} /></span><EsmntOsLockup key={`w${markRun}`} className="sidelock" symbol={false} play={markRun ? 'intro' : ''} />
+            <span className="markspin"><BrandMark key={markRun} play={markRun ? 'intro' : 'live'} /></span><EsmntOsLockup className="sidelock" symbol={false} play={markRun === 1 ? 'intro' : ''} />
           </button>
         </div>
         <nav className="sidenav" onPointerLeave={e => { if (e.pointerType === 'mouse') foldPeek() }}>

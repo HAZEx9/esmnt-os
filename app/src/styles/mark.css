@@ -127,6 +127,16 @@
   .oslock.intro .l3 { animation-delay: 890ms; }
   .oslock.intro .l4 { animation-delay: 970ms; }
   .oslock.intro.nosym .llet { animation-duration: 560ms; }
+  /* with no star to draw first, the word starts at once */
+  .oslock.intro.nosym .l0 { animation-delay: 0ms; }
+  .oslock.intro.nosym .l1 { animation-delay: 60ms; }
+  .oslock.intro.nosym .l2 { animation-delay: 120ms; }
+  .oslock.intro.nosym .l3 { animation-delay: 180ms; }
+  .oslock.intro.nosym .l4 { animation-delay: 240ms; }
+  .oslock.intro.nosym .ldiv { animation-delay: 400ms; }
+  .oslock.intro.nosym .lo { animation-delay: 520ms; }
+  .oslock.intro.nosym .ls { animation-delay: 700ms; }
+  .oslock.intro.nosym .lshine { animation-delay: 1.2s, 5s; }
   .oslock.intro .ldiv { animation: lgrow 480ms cubic-bezier(.2, .9, .3, 1.2) 1.15s both; }
   .oslock.intro .lo { animation: lwrite 520ms cubic-bezier(.6, .1, .3, 1) 1.3s both; }
   .oslock.intro .ls { animation: lwrite 560ms cubic-bezier(.6, .1, .3, 1) 1.5s both; }

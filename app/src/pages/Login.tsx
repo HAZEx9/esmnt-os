@@ -12,20 +12,18 @@ import '../styles/login.css'
 
 /* The lockup's mark. Quasar's loading page covers the screen while the login page mounts, so a
    wrap-in played on mount would never be seen: the mark waits on the bare globe (qwait pauses it at
-   its first frame) until the loading page starts to leave, then wraps in, and wraps in again every
-   12 seconds while this page is open, so it stays alive. A new key replays it from the start. */
-function useMarkRuns(every = 12000) {
+   its first frame) until the loading page starts to leave, then plays once. */
+function useMarkRuns() {
   const [run, setRun] = useState(0)
   useEffect(() => {
-    let wait = 0, again = 0
+    let wait = 0
     const check = () => {
       if (document.querySelector('.loadpage:not(.gone)')) { wait = window.setTimeout(check, 100); return }
       setRun(1)
-      again = window.setInterval(() => { if (!document.hidden) setRun(n => n + 1) }, every)
     }
     check()
-    return () => { window.clearTimeout(wait); window.clearInterval(again) }
-  }, [every])
+    return () => window.clearTimeout(wait)
+  }, [])
   return run
 }
 
