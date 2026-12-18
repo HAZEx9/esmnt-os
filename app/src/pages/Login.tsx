@@ -4,11 +4,10 @@ import { Navigate, useLocation, useNavigate } from 'react-router'
 import { twoStep } from '../lib/twoStep'
 import { supabase } from '../lib/supabase'
 import { useMe } from '../lib/auth'
-import { EsmntOsLockup } from '../components/Brand'
+import { BrandMark, EsmntOsLockup } from '../components/Brand'
 import { BRAND } from '../brand/brand'
 import { LoadingPage } from '../components/LoadingPage'
 import { HOME } from '../layout/nav'
-import hero from '../assets/esmnt-ground.jpg'
 import '../styles/login.css'
 
 /* The lockup's mark. Quasar's loading page covers the screen while the login page mounts, so a
@@ -112,19 +111,22 @@ export function Login() {
   }
 
   return (
-    <div className="signin">
-      <div className="signart" aria-hidden="true">
-        <img src={hero} alt="" />
-        <div className="signtop"><EsmntOsLockup key={markRun} className={`signlock${markRun ? '' : ' qwait'}`} play="intro" /></div>
-        <p className="signquote">One console for the company <span className="grad">and every product.</span></p>
+    <div className="signin sx">
+      <div className="sxsky" aria-hidden="true">
+        <span className="sxaur a1" /><span className="sxaur a2" /><span className="sxaur a3" />
+        <span className="sxstars" /><span className="sxfloor" />
       </div>
-      <div className="signside">
-        <form className="signcard" onSubmit={submit} noValidate>
-          <div className="signbrand"><EsmntOsLockup key={markRun} className={`signlock${markRun ? '' : ' qwait'}`} play="intro" /></div>
+      <div className="sxstage">
+        <div className="sxhero" aria-hidden="true">
+          <span className="sxring r1" /><span className="sxring r2" /><span className="sxring r3" />
+          <BrandMark key={markRun} className={`sxstar${markRun ? '' : ' qwait'}`} play="intro" />
+        </div>
+        <EsmntOsLockup key={`l${markRun}`} className={`signlock sxlock${markRun ? '' : ' qwait'}`} symbol={false} play="intro" />
+        <form className="signcard sxcard" onSubmit={submit} noValidate>
           {body}
           {err && <p className="signerr" role="alert">{err}</p>}
         </form>
-        <p className="signfoot">ESMNT &middot; {BRAND.company.web}</p>
+        <p className="signfoot sxfoot">One console for the company and every product &middot; {BRAND.company.web}</p>
       </div>
     </div>
   )

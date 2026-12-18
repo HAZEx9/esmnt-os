@@ -105,3 +105,69 @@
   .signq .qflow ellipse:nth-child(4) { animation-duration: 3.6s !important; }
   .signq .qspin { animation-duration: 4.5s; }
 }
+
+/* ── The sign-in, centred: the star in its orbits over a moving aurora, a glass card below it. ── */
+.signin.sx { display: block; background: #08080C; overflow-x: hidden; }
+.sxsky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.sxaur { position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%; filter: blur(90px); opacity: .5;
+         mix-blend-mode: screen; animation: sxdrift 22s ease-in-out infinite alternate; }
+.sxaur.a1 { background: radial-gradient(circle, #7357F6 0%, transparent 62%); left: -18vmax; top: -24vmax; }
+.sxaur.a2 { background: radial-gradient(circle, #3FE9FF 0%, transparent 60%); right: -26vmax; top: 4vmax; opacity: .22; animation-duration: 28s; animation-delay: -9s; }
+.sxaur.a3 { background: radial-gradient(circle, #C14BFF 0%, transparent 60%); left: 20vmax; bottom: -40vmax; opacity: .3; animation-duration: 34s; animation-delay: -15s; }
+@keyframes sxdrift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6vmax, 4vmax) scale(1.12); } 100% { transform: translate(-4vmax, 7vmax) scale(.94); } }
+.sxstars { position: absolute; inset: -50%;
+  background-image: radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.55), transparent),
+                    radial-gradient(1px 1px at 140px 90px, rgba(255,255,255,.35), transparent),
+                    radial-gradient(1.5px 1.5px at 260px 200px, rgba(201,184,255,.6), transparent),
+                    radial-gradient(1px 1px at 90px 260px, rgba(255,255,255,.3), transparent);
+  background-size: 320px 320px; animation: sxstars 120s linear infinite; opacity: .7; }
+@keyframes sxstars { to { transform: translate(320px, 160px); } }
+.sxfloor { position: absolute; left: -50%; right: -50%; bottom: -10%; height: 55%;
+  background-image: linear-gradient(rgba(157,123,255,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(157,123,255,.22) 1px, transparent 1px);
+  background-size: 64px 64px; transform: perspective(520px) rotateX(64deg); transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 85%); mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+  animation: sxfloor 6s linear infinite; }
+@keyframes sxfloor { to { background-position: 0 64px; } }
+
+.sxstage { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; align-items: center;
+           justify-content: center; padding: 40px 20px 28px; }
+.sxhero { position: relative; width: 168px; height: 168px; display: grid; place-items: center; margin-bottom: 6px; }
+.sxhero .sxstar { width: 112px; height: 112px; filter: drop-shadow(0 0 28px rgba(157,123,255,.55)); }
+.sxring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(201,184,255,.18); }
+.sxring.r1 { animation: sxpulse 4s ease-out infinite; }
+.sxring.r2 { animation: sxpulse 4s ease-out infinite 1.33s; }
+.sxring.r3 { animation: sxpulse 4s ease-out infinite 2.66s; }
+@keyframes sxpulse { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+.sxlock { width: 220px; margin: 0 0 26px; }
+
+.sxcard { max-width: 420px; margin: 0; padding: 34px 32px 28px; border-radius: 22px; position: relative;
+  background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
+  animation: sxcardin .9s cubic-bezier(.2,.9,.25,1.15) both .2s; }
+.sxcard::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--sxa, 0deg), transparent 0 70%, rgba(157,123,255,.9) 80%, rgba(63,233,255,.8) 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: sxedge 6s linear infinite; }
+@property --sxa { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes sxedge { to { --sxa: 360deg; } }
+@keyframes sxcardin { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.sxcard .signh { font-size: clamp(26px, 3vw, 32px); }
+.sxcard .signsub { margin-bottom: 22px; }
+.sxcard .signgo { border-radius: 12px; background: linear-gradient(135deg, #8A6BFF, #6040F0);
+  box-shadow: 0 10px 30px -8px rgba(115,87,246,.75); }
+.sxcard .signgo:hover { background: linear-gradient(135deg, #9A80FF, #6A4BFF); }
+.sxcard .field input { border-radius: 12px; background: rgba(8,8,12,.45); }
+.sxfoot { margin: 28px 0 0; padding: 0; text-align: center; }
+
+@media (max-width: 860px) {
+  .signin.sx { grid-template-columns: none; }
+  .sxhero { width: 128px; height: 128px; }
+  .sxhero .sxstar { width: 84px; height: 84px; }
+  .sxlock { width: 180px; margin-bottom: 20px; }
+  .sxcard { padding: 26px 20px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sxaur, .sxstars, .sxfloor, .sxring, .sxcard, .sxcard::before { animation: none; }
+  .sxring { display: none; }
+}
