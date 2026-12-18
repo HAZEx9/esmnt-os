@@ -46,7 +46,7 @@ details[open] > :not(summary) { animation: rise var(--t-mid) var(--ease) both; }
   transition: background-color var(--t-mid) var(--ease), color var(--t-mid) var(--ease),
     border-color var(--t-mid) var(--ease), opacity var(--t-mid) var(--ease);
 }
-.btn { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), opacity var(--t-fast); }
+.btn { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), opacity var(--t-fast), filter var(--t-fast) var(--ease); }
 .btn:active:not(:disabled), .satbtn:active, .fchip:active, .brkbtn:active, .chip:active { transform: scale(.97); }
 
 /* ---- data arriving ---- */

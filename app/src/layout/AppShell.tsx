@@ -40,29 +40,24 @@ export function AppShell() {
   const [menu, setMenu] = useState(false)
   useEffect(() => { setMenu(false) }, [pathname])
 
-  /* On a computer the sidebar rests as a strip of icons and widens over the page while the
-     pointer (or keyboard focus) is in it. Groups start folded; resting on one opens it, and
-     pressing its name keeps it open (press again to fold it), remembered on this device.
-     The phone drawer is the full list. */
+  /* On a computer the menu is a floating pill at the top of the page: the mark, one icon per
+     group (the group you are in also shows its name), then search, notifications and you.
+     Resting on a group, or pressing it, drops its pages down under it. On a phone it is a
+     drawer, opened from More in the tab bar, with every group listed and folding open. */
   const desk = useSyncExternalStore(cb => { const m = matchMedia('(min-width: 901px)'); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb) },
     () => matchMedia('(min-width: 901px)').matches)
-  const [wide, setWide] = useState(false)
-  const rail = desk && !wide
-  /* each time the sidebar opens (widening on a computer, the drawer on a phone) the mark plays its
-     wrap-in again: a new key remounts it, so the animation starts over */
+  /* each time the drawer opens on a phone the mark plays its wrap-in again: a new key remounts it */
   const [markRun, setMarkRun] = useState(0)
-  useEffect(() => { if ((desk && wide) || menu) setMarkRun(n => n + 1) }, [desk, wide, menu])
+  useEffect(() => { if (menu) setMarkRun(n => n + 1) }, [menu])
   const [pinned, setPinned] = useStored<string[]>('quasar:navpinned', [])
   const pin = (id: string) => setPinned(f => (f.includes(id) ? f.filter(x => x !== id) : [...f, id]))
   const [peek, setPeek] = useState<string | null>(null)
   const side = useRef<HTMLElement>(null)
-  const widen = useRef<number>(undefined), intent = useRef<number>(undefined), fold = useRef<number>(undefined)
+  const intent = useRef<number>(undefined), fold = useRef<number>(undefined)
   const aim = useRef({ id: '', x: -1, y: -1 })
   const later = (t: { current: number | undefined }, ms: number, fn: () => void) => { window.clearTimeout(t.current); t.current = window.setTimeout(fn, ms) }
-  const enterSide = () => { if (desk) later(widen, 80, () => setWide(true)) }
-  const leaveSide = () => { later(widen, 220, () => setWide(false)); foldPeek() }   /* a moment's grace for a pointer crossing a gap */
-  const foldPeek = () => { window.clearTimeout(intent.current); aim.current.id = ''; later(fold, 220, () => setPeek(null)) }
-  /* a group opens when the pointer itself comes to rest on it, not when the list slides under it */
+  const foldPeek = () => { window.clearTimeout(intent.current); aim.current.id = ''; later(fold, 220, () => setPeek(null)) }   /* a moment's grace for a pointer crossing a gap */
+  /* a group opens when the pointer itself comes to rest on it, not when the menu slides under it */
   const aimAt = (id: string, e: PointerEvent) => {
     if (e.pointerType !== 'mouse') return
     const a = aim.current, still = a.x === e.clientX && a.y === e.clientY
@@ -72,22 +67,22 @@ export function AppShell() {
     a.id = id
     later(intent, 140, () => setPeek(id))
   }
-  useEffect(() => () => { [widen, intent, fold].forEach(t => window.clearTimeout(t.current)) }, [])
-  /* touch has no pointer to leave: a press outside, or going somewhere, narrows it */
+  useEffect(() => () => { [intent, fold].forEach(t => window.clearTimeout(t.current)) }, [])
+  /* a press outside the menu, or going somewhere, closes an open drop-down */
   useEffect(() => {
-    if (!wide) return
-    const off = (e: globalThis.PointerEvent) => { if (!side.current?.contains(e.target as Node)) { setWide(false); setPeek(null) } }
+    if (!peek) return
+    const off = (e: globalThis.PointerEvent) => { if (!side.current?.contains(e.target as Node)) setPeek(null) }
     document.addEventListener('pointerdown', off)
     return () => document.removeEventListener('pointerdown', off)
-  }, [wide])
-  useEffect(() => { if (!matchMedia('(hover: hover)').matches) setWide(false) }, [pathname])
+  }, [peek])
+  useEffect(() => { setPeek(null) }, [pathname])
 
   /* Ctrl+K / ⌘K anywhere opens the palette; Esc closes whatever is open */
   const [palette, setPalette] = useState(false)
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette(p => !p) }
-      else if (e.key === 'Escape') { setMenu(false); setWide(false) }
+      else if (e.key === 'Escape') { setMenu(false); setPeek(null) }
     }
     document.addEventListener('keydown', on)
     return () => document.removeEventListener('keydown', on)
@@ -109,13 +104,11 @@ export function AppShell() {
 
   const count = (n: number | undefined) => (n ? <i className="navcount numpop" key={n} aria-label={`${n} waiting`}>{n}</i> : null)
 
-  /* One sidebar: every section you can open, under its group's name. */
+  /* One menu: every section you can open, under its group's name (a pill on a computer, a drawer on a phone). */
   return (
-    <div className={`shell${menu ? ' menu-open' : ''}${desk ? ' desk' : ''}${rail ? ' rail' : ''}`}>
+    <div className={`shell${menu ? ' menu-open' : ''}${desk ? ' desk' : ''}`}>
       <aside className="side" id="sidebar" aria-label="Main menu" ref={side}
-        onPointerEnter={e => { if (e.pointerType === 'mouse') enterSide() }} onPointerLeave={e => { if (e.pointerType === 'mouse') leaveSide() }}
-        onFocus={e => { if (desk && e.target.matches(':focus-visible')) { window.clearTimeout(widen.current); setWide(true) } }}
-        onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(':hover')) leaveSide() }}>
+        onBlur={e => { if (desk && !e.currentTarget.contains(e.relatedTarget)) setPeek(null) }}>
         <div className="sidehead">
           {/* the mark takes you home (in the phone drawer, it closes the drawer) */}
           <button className="brand brandbtn" aria-label={desk ? 'Home' : 'Close the menu'} title={desk ? 'Home' : 'Close the menu'}
@@ -126,17 +119,17 @@ export function AppShell() {
         <nav className="sidenav" onPointerLeave={e => { if (e.pointerType === 'mouse') foldPeek() }}>
           {shown.map(({ g, sections }) => {
             const held = pinned.includes(g.id)
-            const open = !rail && (held || peek === g.id)
+            const open = desk ? peek === g.id : held || peek === g.id
             const waiting = sections.reduce((n, s) => n + (counts[s.path] ?? 0), 0)
             return (
               <div className={`navgroup g-${g.id}${open ? '' : ' folded'}${held ? ' pinned' : ''}${g.id === group?.id ? ' here' : ''}`} key={g.id}
                 onPointerMove={e => aimAt(g.id, e)}>
-                <button className="navlabel" aria-expanded={open} aria-pressed={held} aria-controls={`nav-${g.id}`} aria-label={rail ? g.name : undefined}
-                  title={rail ? undefined : held ? `Fold ${g.name}` : `Keep ${g.name} open`}
-                  onClick={() => { if (!rail) return pin(g.id); setWide(true); if (!held) pin(g.id) }}>
+                <button className="navlabel" aria-expanded={open} aria-pressed={desk ? undefined : held} aria-controls={`nav-${g.id}`}
+                  aria-label={desk ? g.name : undefined} title={desk ? g.name : held ? `Fold ${g.name}` : `Keep ${g.name} open`}
+                  onClick={() => (desk ? setPeek(p => (p === g.id && aim.current.id !== g.id ? null : g.id)) : pin(g.id))}>
                   <span className="gicon"><Icon name={g.icon} /></span><span className="gname">{g.name}</span>{!open && count(waiting)}<Icon name="chevron" className="ic chev" />
                 </button>
-                {rail && waiting > 0 && <i className="navcount railcount">{waiting}</i>}
+                {desk && waiting > 0 && <i className="navcount railcount">{waiting}</i>}
                 <div className="navitems" id={`nav-${g.id}`} inert={!open}>
                   <div>
                     <NavItems list={sections} disabled={s => !!s.disabled?.(me)} count={p => count(counts[p])} here={pathname} />

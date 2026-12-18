@@ -1,10 +1,12 @@
 /* Quasar · designed and built by Haze */
-/* The frame: one sidebar with every section under its group's name, and a slim header over
-   the page saying where you are, with your clock. Groups fold away; on a computer it rests
-   as icons and widens on hover; Ctrl+K / ⌘K jumps anywhere. Under 900px the sidebar becomes a drawer and
-   a tab bar along the bottom holds the places people go most. */
-.shell { position: fixed; inset: 0; display: grid; grid-template-columns: var(--sidew) minmax(0, 1fr); background: var(--bg);
+/* The frame: one menu with every section under its group's name, and a slim header over the
+   page saying where you are, with your clock. On a computer the menu is a floating pill at the
+   top centre, each group's pages dropping down under it; Ctrl+K / ⌘K jumps anywhere. Under
+   900px it becomes a drawer and a tab bar along the bottom holds the places people go most.
+   Behind it all, the Nebula glow. */
+.shell { position: fixed; inset: 0; display: grid; grid-template-columns: var(--sidew) minmax(0, 1fr); background: var(--glow), var(--bg);
   transition: grid-template-columns var(--t-mid, .2s) var(--ease, ease); }
+.stage { background: transparent; }
 .main { display: grid; grid-template-rows: var(--barh) minmax(0, 1fr); min-width: 0; min-height: 0; }
 .stage { overflow: auto; min-width: 0; }
 
@@ -13,12 +15,6 @@
   display: flex; flex-direction: column; min-height: 0; min-width: 0; z-index: 40; overflow: hidden;
   background: var(--rail); border-right: 1px solid var(--line);
 }
-/* on a computer it rests at 64px and widens over the page, so nothing behind it moves; its
-   pop-outs (notifications) may show past its edge */
-.shell.desk { grid-template-columns: 64px minmax(0, 1fr); }
-.desk .side { position: relative; width: 248px; overflow: visible; transition: width var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease); }
-.desk:not(.rail) .side { box-shadow: 12px 0 32px rgba(0, 0, 0, .22); }
-.desk.rail .side { width: 64px; }
 .sidehead { display: flex; align-items: center; height: var(--barh); padding: 0 10px 0 18px; flex: none; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; color: var(--text); text-decoration: none; }
 .brand .qmark { width: 22px; height: 22px; flex: none; }
@@ -79,7 +75,6 @@ kbd {
 [data-navtone="subtle"] .side .navlabel:hover .gicon { background: color-mix(in srgb, var(--gt) 14%, transparent); }
 [data-navtone="plain"] .side .gicon { background: var(--raise); color: var(--text); }
 [data-navtone="plain"] .side .navlabel:hover .gicon { background: color-mix(in srgb, var(--text) 14%, var(--raise)); }
-[data-navtone="plain"] .rail .navgroup.here .gicon { box-shadow: 0 0 0 2px var(--rail, var(--bg)), 0 0 0 3.5px var(--text); }
 .navlabel:hover .gicon { background: color-mix(in srgb, var(--gt, #596273) 26%, transparent); }
 .navlabel:active .gicon { transform: scale(.92); }
 .gname { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -126,36 +121,6 @@ kbd {
 
 .sidefoot .searchbtn { margin: 0 0 4px; }   /* at the foot of the sidebar, with notifications and you */
 
-/* ---- on a computer: the icons sit in the same place slim or wide, the names come and go ---- */
-.desk .sidehead { height: auto; padding: 12px 10px 10px 10px; overflow: hidden; }
-.desk .brandbtn { margin: 0; padding: 8px; }
-.desk .brandbtn .qmark { width: 26px; height: 26px; }
-.desk .navgroup { position: relative; }
-.desk .navgroup + .navgroup { margin-top: 4px; }
-.desk .navlabel { min-height: 44px; padding: 0 10px 0 4px; }
-.desk .navlabel .gicon { width: 34px; height: 34px; border-radius: 10px; }
-.desk .navlabel .gicon .ic { width: 18px; height: 18px; }
-.desk .sidefoot { gap: 6px; padding: 10px 11px 12px; }
-.desk .sidefoot .searchbtn, .desk .sidefoot .bell, .desk .sidefoot .accbtn {
-  position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; min-height: 0; margin: 0; padding: 0 10px;
-  border: 1px solid var(--line); border-radius: 10px; background: var(--chrome); color: var(--mute); cursor: pointer; overflow: hidden;
-  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
-.desk .sidefoot .bell { overflow: visible; }
-.desk .sidefoot .bell b { overflow: hidden; white-space: nowrap; }
-.desk .sidefoot .accbtn { padding: 0 5px; }
-.desk .sidefoot .searchbtn:hover, .desk .sidefoot .bell:hover, .desk .sidefoot .accbtn:hover { background: var(--raise); border-color: var(--hair); color: var(--text); }
-.desk .sidefoot .accbtn .astro { width: 28px; height: 28px; flex: none; }
-.desk .sidefoot .accbtn.on { border-color: var(--accent); }
-.desk .sidefoot .accbtn.on .astro { box-shadow: none; }
-.desk:not(.rail) :is(.brand b, .brand .sidelock, .gname, .navlabel .chev, .navlabel .navcount, .searchbtn span, .searchbtn kbd, .bell b, .acclbl) { animation: fade var(--t-mid) var(--ease) both; }
-
-/* slim: names hidden, what is waiting as a small count on the tile */
-.rail :is(.brand b, .brand .sidelock, .searchbtn span, .searchbtn kbd, .bell b, .acclbl, .navlabel .gname, .navlabel .chev, .navlabel .navcount) { display: none; }
-.rail .navgroup.here .navlabel { background: none; }
-.rail .navgroup.here .gicon { box-shadow: 0 0 0 2px var(--rail, var(--bg)), 0 0 0 3.5px var(--gt); }   /* where you are: a ring round your group's tile */
-.rail .bellcount { position: absolute; top: -6px; right: -6px; margin: 0; box-shadow: 0 0 0 2px var(--rail, var(--bg)); }
-.railcount { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; pointer-events: none;
-  box-shadow: 0 0 0 2px var(--rail, var(--bg)); }   /* a ring, so a red count stands off a red tile */
 /* The Quasar mark in the sidebar: on hover the star grows a little and the ring swooshes round
    it once, always to the end (AppShell); a press squeezes it. */
 .brandbtn { border: 0; background: none; cursor: pointer; font: inherit; text-align: left; padding: 6px 8px; margin-left: -8px; border-radius: var(--radius-sm);
@@ -167,12 +132,72 @@ kbd {
 /* ---- header ---- */
 .bar {
   display: flex; align-items: center; gap: 12px; padding: 0 24px; min-width: 0;
-  background: var(--bg); border-bottom: 1px solid var(--line);
+  background: transparent; border-bottom: 1px solid var(--line);
 }
 .crumb { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1; font-size: var(--fs-md); }
 .crumb span { color: var(--mute); white-space: nowrap; }
 .crumb span::after { content: '/'; margin-left: 8px; color: var(--hair); }
 .crumb b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- on a computer: the floating pill ---- */
+.shell.desk { grid-template-columns: minmax(0, 1fr); }
+.desk .main { grid-template-rows: var(--dockh) minmax(0, 1fr); }
+.desk .bar { height: var(--dockh); padding: 0 32px; border-bottom: 0; }
+.desk .side {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 45;
+  flex-direction: row; align-items: center; gap: 2px; height: 56px; padding: 0 8px 0 10px; overflow: visible;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--dock); backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .05);
+  animation: dockin var(--t-slow, .35s) var(--ease) both;
+}
+@keyframes dockin { from { opacity: 0; transform: translate(-50%, -10px); } }
+.desk .sidehead { height: auto; padding: 0; border: 0; }
+.desk .brandbtn { margin: 0; padding: 7px; border-radius: 999px; }
+.desk .brandbtn .qmark { width: 26px; height: 26px; }
+.desk .brand .sidelock { display: none; }
+.desk .sidenav { display: flex; align-items: center; gap: 2px; overflow: visible; padding: 0 6px; margin: 0 4px;
+  border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.desk .navgroup { position: relative; }
+.desk .navgroup + .navgroup { margin: 0; }
+.desk .navlabel { min-height: 42px; margin: 0; padding: 0 5px; gap: 8px; border-radius: 999px; transition: background-color var(--t-fast) var(--ease), padding var(--t-mid) var(--ease); }
+.desk .navlabel .gicon { width: 32px; height: 32px; border-radius: 999px; background: transparent; color: var(--mute); }
+.desk .navlabel .gicon .ic { width: 18px; height: 18px; }
+.desk .navlabel:hover .gicon, .desk .navgroup:not(.folded) .gicon { background: var(--raise); color: var(--text); }
+.desk .navlabel:is(:hover, [aria-expanded="true"]) { background: none; }
+.desk .navlabel :is(.gname, .chev, .navcount) { display: none; }
+/* the group you are in: a lit capsule, its icon on the brand gradient and its name beside it */
+.desk .navgroup.here .navlabel { padding-right: 14px; color: var(--text);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 34%, transparent), color-mix(in srgb, var(--primary) 10%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
+.desk .navgroup.here .gicon { background: var(--grad); color: #fff; box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 50%, transparent); }
+.desk .navgroup.here .gname { display: block; font-weight: 600; animation: fade var(--t-mid) var(--ease) both; }
+.desk .railcount { position: absolute; top: 2px; right: -1px; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--chrome); }
+.desk .navgroup.here .railcount { right: 4px; }
+/* a group's pages drop down under it; the padding on top bridges the gap for the pointer */
+.desk .navitems { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 12px; min-width: 232px; z-index: 50;
+  display: block; transition: none; }
+.desk .navgroup.folded .navitems { display: none; }
+.desk .navitems > div { margin: 0; padding: 6px; gap: 1px; overflow: visible;
+  background: var(--chrome); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); animation: grow var(--t-mid) var(--ease) both; transform-origin: top center; }
+.desk .navgroup:not(.folded) .navitems > div { padding: 6px; margin: 0; }
+.desk .sideitem { min-height: 36px; border-radius: 10px; }
+.desk .sideitem.on { background: color-mix(in srgb, var(--primary) 16%, transparent); box-shadow: none; animation: none; }
+/* search, notifications and you, as round buttons at the end */
+.desk .sidefoot { flex-direction: row; align-items: center; gap: 2px; padding: 0; border: 0; }
+.desk .sidefoot :is(.searchbtn, .bell, .accbtn) { display: grid; place-items: center; width: 40px; height: 40px; min-height: 0; margin: 0; padding: 0;
+  border: 0; border-radius: 999px; background: none; color: var(--mute); cursor: pointer; }
+.desk .sidefoot :is(.searchbtn, .bell, .accbtn):hover { background: var(--raise); color: var(--text); }
+.desk .sidefoot :is(.searchbtn span, .searchbtn kbd, .bell b, .acclbl) { display: none; }
+.desk .sidefoot .accbtn .astro { width: 30px; height: 30px; }
+.desk .sidefoot .accbtn.on { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.desk .bellcount { position: absolute; top: 0; right: 0; margin: 0; box-shadow: 0 0 0 2px var(--chrome); }
+.desk .bellpanel { top: calc(100% + 14px); bottom: auto; left: auto; right: -50px; transform-origin: top right; }
+/* not much room beside the pill: the page header drops to a row of its own under it */
+@media (max-width: 1279px) and (min-width: 901px) {
+  .desk .main { grid-template-rows: calc(var(--dockh) + 44px) minmax(0, 1fr); }
+  .desk .bar { align-items: flex-end; padding-bottom: 6px; }
+}
 
 /* ---- the phone's tab bar (hidden on wider screens) ---- */
 .tabbar { display: none; }
