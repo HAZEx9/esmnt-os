@@ -1,0 +1,107 @@
+/* Quasar · designed and built by Haze */
+/* The sign-in: the Legacy layout, in the app's neutral dark and Sparkle Orbit colours. */
+.signin {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  position: fixed; inset: 0; overflow-y: auto;
+  background: #121214; color: #EDEEF0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.signin .grad {
+  background: linear-gradient(135deg, #F2F4F7 0%, #C9B8FF 35%, #9D7BFF 70%, #7357F6 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.signin h1, .signquote, .signbrand b { font-family: var(--font-head); }
+
+/* the hero picture */
+.signart { position: relative; min-height: 100%; overflow: hidden; background: #05070D; }
+.signart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;
+               animation: signdrift 18s ease-in-out infinite alternate; }
+.signart::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(11,12,14,.96) 0%, rgba(11,12,14,.55) 30%, rgba(18,18,20,0) 55%),
+              linear-gradient(to bottom, rgba(5,7,13,.7) 0%, rgba(5,7,13,0) 22%); }
+/* a slow, small drift: any more and the photo starts to soften */
+@keyframes signdrift { from { transform: scale(1) translateY(0); } to { transform: scale(1.025) translateY(-.8%); } }
+@media (prefers-reduced-motion: reduce) { .signart img { animation: none; } }
+.signtop { position: absolute; top: 36px; left: 40px; right: 40px; z-index: 1;
+           display: flex; align-items: center; justify-content: space-between; }
+.signtop { display: none; }
+.signlock { color: #F2F4F7; }
+.signtop .signlock { width: 168px; }
+.signbrand .signlock { width: 260px; }
+.signkick { font-size: var(--fs-xs); letter-spacing: .32em; text-transform: uppercase; color: rgba(241,243,250,.75); }
+.signquote { position: absolute; left: 40px; right: 40px; bottom: 40px; z-index: 1; margin: 0;
+             font-size: clamp(30px, 3.4vw, 52px); font-weight: 700; line-height: 1.02; letter-spacing: -.025em; }
+
+/* the form */
+.signside { display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 40px 32px 24px; min-height: 100%;
+            background: radial-gradient(120% 80% at 100% 0%, rgba(106,91,255,.12), transparent 55%); }
+.signcard { width: 100%; max-width: 380px; margin: auto 0 0; }
+.signbrand { display: flex; align-items: center; gap: 12px; margin-bottom: 44px; }
+.signq { width: 34px; height: 34px; flex: none; }
+.signbrand b { display: block; font-size: var(--fs-md); letter-spacing: .14em; }
+.signbrand small { display: block; font-size: var(--fs-sm); color: #9A9EA8; }
+.signeyebrow { margin: 0 0 14px; font-size: var(--fs-sm); font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: #9D7BFF; }
+.signh { margin: 0 0 10px; font-size: clamp(30px, 3vw, 40px); font-weight: 700; line-height: 1.06; letter-spacing: -.025em; color: #EDEEF0; }
+.signh .grad { display: inline-block; }
+.signsub { margin: 0 0 26px; font-size: var(--fs-md); line-height: 1.5; color: #A3ABC2; }
+.signsub b { color: #EDEEF0; font-weight: 600; overflow-wrap: anywhere; }
+.signin .field { display: block; margin-bottom: 14px; }
+.signin .field span { display: block; margin-bottom: 7px; font-size: var(--fs-md); color: #A3ABC2; }
+.signin .field input {
+  width: 100%; padding: 13px 14px; font: inherit; font-size: var(--fs-md); color: #EDEEF0;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius);
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.signin .field input::placeholder { color: #8B8F99; }
+.signin .field input:focus { outline: none; border-color: #9D7BFF; background: rgba(255,255,255,.06);
+                             box-shadow: 0 0 0 4px rgba(63,233,255,.22); }
+.signgo {
+  width: 100%; margin-top: 10px; padding: 15px 22px; border: 0; border-radius: var(--radius-sm); cursor: pointer;
+  font: inherit; font-size: var(--fs-lg); font-weight: 600; color: #FFFFFF;
+  background: #7357F6;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: transform .15s, background-color .15s, opacity .15s;
+}
+.signgo span { transition: transform .15s; }
+.signgo:hover { background: #5B3CFF; }
+.signgo:hover span { transform: translateX(3px); }
+.signgo:active { transform: translateY(1px); }
+.signgo:disabled { opacity: .6; cursor: progress; }
+.signgo:focus-visible, .signghost:focus-visible { outline: 2px solid #EDEEF0; outline-offset: 3px; }
+.signghost { padding: 12px 22px; border-radius: var(--radius-sm); cursor: pointer; font: inherit; font-size: var(--fs-md); font-weight: 500;
+             color: #EDEEF0; background: transparent; border: 1px solid rgba(255,255,255,.2); }
+.signghost:hover { border-color: rgba(255,255,255,.45); }
+.signnote { margin: 18px 0 0; font-size: var(--fs-md); color: #9A9EA8; text-align: center; }
+.signerr { margin: 16px 0 0; padding: 11px 14px; border-radius: var(--radius-sm); font-size: var(--fs-md);
+           color: #FFB4AB; background: rgba(222,97,84,.12); border: 1px solid rgba(222,97,84,.3); }
+.signfoot { margin: auto 0 0; padding-top: 32px; font-size: var(--fs-sm); letter-spacing: .08em; color: #8B8F99; }
+
+
+
+@media (max-width: 860px) {
+  .signin { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .signart { min-height: 0; height: 36vh; max-height: 340px; }
+  .signart img { object-position: 50% 35%; }
+  .signart::after { background: linear-gradient(to top, #121214 0%, rgba(18,18,20,0) 45%),
+                                linear-gradient(to bottom, rgba(5,7,13,.6) 0%, rgba(5,7,13,0) 30%); }
+  .signtop { top: 20px; left: 20px; right: 20px; display: flex; }
+  .signquote { display: none; }
+  .signside { padding: 8px 20px 20px; justify-content: flex-start; }
+  .signcard { margin: 0; }
+  .signbrand { display: none; }
+}
+
+.signq { width: 34px; height: 34px; flex: none; }
+/* sign-in is always dark */
+
+/* the lockup's mark is small: its flow is brighter and quicker so the light reads as moving round the
+   globe (the globe itself never moves) */
+.signq .qflow ellipse { stroke-opacity: .6; }
+@media (prefers-reduced-motion: no-preference) {
+  .signq .qflow ellipse:nth-child(1) { animation-duration: 1.8s !important; }
+  .signq .qflow ellipse:nth-child(2) { animation-duration: 2.3s !important; }
+  .signq .qflow ellipse:nth-child(3) { animation-duration: 2.9s !important; }
+  .signq .qflow ellipse:nth-child(4) { animation-duration: 3.6s !important; }
+  .signq .qspin { animation-duration: 4.5s; }
+}

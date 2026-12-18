@@ -1,0 +1,11 @@
+{
+  "name": "quasar-scanner",
+  "private": true,
+  "type": "module",
+  "description": "Quasar - ClamAV malware scanner for the files bucket (Cloud Run + Eventarc)",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@google-cloud/storage": "^7.16.0"
+  }
+}

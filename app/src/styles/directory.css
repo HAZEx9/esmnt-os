@@ -1,0 +1,92 @@
+/* Quasar · designed and built by Haze */
+/* HR › Directory: the org chart and a person's card. */
+.page.wide { max-width: none; }
+/* `safe center`: centred while the tree fits, left-aligned once it is wider, so the first
+   cards can always be scrolled to instead of hanging off the left edge. */
+.chart { overflow-x: auto; padding: 8px 4px 24px; }
+.chart ul {
+  position: relative; display: flex; justify-content: safe center;
+  margin: 0; padding: 24px 0 0; list-style: none;
+}
+.chart > ul { padding-top: 0; }
+.chart li {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  padding: 24px 8px 0;
+}
+.chart > ul > li { padding-top: 0; }
+
+/* elbows joining each child to the row above */
+.chart ul ul li::before, .chart ul ul li::after {
+  content: ""; position: absolute; top: 0; right: 50%;
+  width: 50%; height: 24px; border-top: 1px solid var(--line);
+}
+.chart ul ul li::after { right: auto; left: 50%; border-left: 1px solid var(--line); }
+.chart ul ul li:only-child { padding-top: 24px; }
+.chart ul ul li:only-child::before { display: none; }
+.chart ul ul li:only-child::after { left: 50%; width: 0; border-top: 0; }
+.chart ul ul li:first-child::before, .chart ul ul li:last-child::after { border: 0; }
+.chart ul ul li:last-child::before { border-right: 1px solid var(--line); border-radius: 0 6px 0 0; }
+.chart ul ul li:first-child::after { border-radius: 6px 0 0 0; }
+
+/* stem dropping from a parent into its children */
+.chart ul ul::before {
+  content: ""; position: absolute; top: 0; left: 50%;
+  width: 0; height: 24px; border-left: 1px solid var(--line);
+}
+
+
+.node {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 150px; padding: 12px 10px 10px; text-align: center; cursor: pointer; user-select: none;
+  background: var(--chrome);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  transition: border-color .15s, box-shadow .15s, opacity .15s;
+}
+.node:hover { border-color: var(--hair); }
+.node.me { border-color: color-mix(in srgb, var(--accent2) 55%, var(--line)); }
+.node.drag { opacity: .35; }
+.node.drop { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.node .av { width: 34px; height: 34px; margin-bottom: 6px; font-size: var(--fs-sm); color: var(--accent); }
+.node b { font-size: var(--fs-md); font-weight: 600; line-height: 1.25; }
+.node small { font-size: var(--fs-xs); color: var(--mute); line-height: 1.3; }
+.node .shiftbadge { margin-top: 4px; font-size: var(--fs-xs); font-style: normal; color: var(--g, var(--accent)); font-weight: 600; }
+.node .tag { margin-top: 5px; padding: 1px 7px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600;
+  color: var(--accent2); background: color-mix(in srgb, var(--accent2) 14%, transparent); }
+.toprow { margin: 0 auto 12px; max-width: 420px; padding: 10px; text-align: center; font-size: var(--fs-md); color: var(--mute);
+  border: 1px dashed var(--hair); border-radius: var(--radius); }
+.toprow.drop { border-color: var(--accent); color: var(--text); }
+
+/* the card: a side panel on wide screens, a sheet from the bottom on phones */
+.panelscrim { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.45); }
+.panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 41; width: min(420px, 100%);
+  display: flex; flex-direction: column; background: var(--chrome); border-left: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.phead { display: flex; align-items: flex-start; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.phead .titles { flex: 1; min-width: 0; }
+.phead h2 { font-size: var(--fs-xl); }
+.psub { font-size: var(--fs-md); color: var(--mute); }
+.pscroll { flex: 1; overflow-y: auto; padding: 16px 18px; }
+.pfoot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--line); }
+.two { display: flex; gap: 10px; } .two .field { flex: 1; min-width: 0; }
+.field input:disabled, .field select:disabled, .field textarea:disabled { opacity: .7; cursor: default; }
+.badgepick { display: flex; flex-wrap: wrap; gap: 6px; }
+.bpick { width: 36px; height: 36px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--raise); font-size: var(--fs-lg); cursor: pointer; }
+.bpick.on { border-color: var(--accent2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent2) 30%, transparent); }
+.bpick:disabled { cursor: default; }
+.check { display: flex; align-items: center; gap: 9px; margin: 6px 0 10px; font-size: var(--fs-md); cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent2); }
+.loginbox { margin-top: 8px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.loginbox p { margin: 0 0 10px; font-size: var(--fs-md); color: var(--mute); line-height: 1.5; }
+.loginbox p b { color: var(--text); }
+.loginbox .btn { margin: 0 6px 6px 0; }
+@media (max-width: 620px) {
+  .panel { top: auto; left: 0; width: 100%; max-height: 88%; border-left: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; }
+}
+
+/* a former employee's card: when they left and why, and the way back */
+.leftnote { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: var(--s4); padding: 12px 14px;
+  border-radius: var(--radius-sm); background: var(--ink); border: 1px solid var(--line); font-size: var(--fs-md); }
+.leftnote b { font-weight: 600; }
+.leftnote span { color: var(--mute); flex-basis: 100%; order: 2; }
+.leftnote .btn { margin-left: auto; }

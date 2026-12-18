@@ -1,0 +1,82 @@
+/* Quasar · designed and built by Haze */
+/* Astronaut avatars, everywhere a person appears, and the studio that makes them. */
+.astro { display: inline-block; flex: none; border-radius: 50%; overflow: hidden; vertical-align: middle; background: #0B1024;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.astroart, .astroart svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* the studio: scene on the left, choices on the right */
+.studio { position: fixed; inset: 0; z-index: 75; display: grid; place-items: center; padding: 16px; }
+.studioscrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .62); animation: fade var(--t-mid) var(--ease) both; }
+.studiocard { position: relative; width: min(1000px, 100%); height: min(700px, calc(100vh - 32px)); display: grid; grid-template-columns: 380px minmax(0, 1fr); overflow: hidden; outline: 0;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--chrome); box-shadow: var(--shadow); animation: grow var(--t-slow) var(--ease) both; }
+
+.studioprev { display: flex; flex-direction: column; min-height: 0; background: var(--ink); border-right: 1px solid var(--line); }
+.studioscene { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0B1024; }
+.astrostage { width: 100%; height: 100%; }
+.astrostage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.astrostage canvas:active { cursor: grabbing; }
+.astrostage canvas:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+.spinhint { position: absolute; inset: auto 0 12px; text-align: center; font-size: var(--fs-xs); color: rgba(255, 255, 255, .7); pointer-events: none; }
+
+.studiotools { display: flex; gap: 8px; padding: 12px 16px 0; }
+.atool { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--chrome); color: var(--text); cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease); }
+.atool:hover:not(:disabled) { background: var(--raise); }
+.atool:disabled { opacity: .35; cursor: default; }
+.atool svg, .aroll svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn.aroll { flex: 1; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.studiosizes { display: flex; align-items: center; gap: 10px; padding: 12px 16px 16px; }
+.s64 { width: 56px; height: 56px; }
+.s34 { width: 34px; height: 34px; }
+.s24 { width: 24px; height: 24px; }
+.asbubble { min-width: 0; display: flex; flex-direction: column; margin-left: 4px; }
+.asbubble b { font-size: var(--fs-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.asbubble small { font-size: var(--fs-xs); color: var(--mute); }
+
+.studiomain { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.studiohead { display: flex; align-items: center; padding: 16px 20px 10px; }
+.studiohead h2 { flex: 1; font-size: var(--fs-lg); }
+.studiotabs { display: flex; flex: none; gap: 2px; padding: 0 14px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.studiotabs button { flex: 1; position: relative; min-height: 42px; padding: 0 12px; border: 0; background: none; color: var(--mute); font: inherit; font-size: var(--fs-md); font-weight: 500; cursor: pointer;
+  transition: color var(--t-fast) var(--ease); }
+.studiotabs button:hover { color: var(--text); }
+.studiotabs button.on { color: var(--text); font-weight: 600; }
+.studiotabs button.on::after { content: ''; position: absolute; inset: auto 8px -1px; height: 2px; border-radius: 2px; background: var(--accent); }
+
+.studioopts { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; padding: 18px 20px; scrollbar-gutter: stable; }
+.studioopts > .satbtn { align-self: flex-start; }
+.studioopts h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: var(--fs-sm); font-weight: 600; }
+.studioopts h3 small { font-size: var(--fs-xs); font-weight: 400; color: var(--mute); }
+.studiohint { margin: 0; font-size: var(--fs-sm); color: var(--mute); }
+.aswatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.aswatch { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .4); cursor: pointer; transition: transform var(--t-fast) var(--ease); }
+.aswatch:hover { transform: scale(1.08); }
+.aswatch.on { box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .4), 0 0 0 3px var(--chrome), 0 0 0 5px var(--accent); }
+
+.athumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; }
+.alooks { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 12px; }
+.athumb { display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: none; color: var(--mute); font: inherit; text-align: center; cursor: pointer; }
+.apic { display: block; width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #0B1024; box-shadow: 0 0 0 1px var(--line);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
+.athumb:hover .apic { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--hair); }
+.athumb.on .apic { box-shadow: 0 0 0 2px var(--chrome), 0 0 0 4px var(--accent); }
+.athumb small { padding: 7px 0 0; font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.athumb.on small { color: var(--text); font-weight: 600; }
+.athumb:focus-visible { outline: 0; }
+.athumb:focus-visible .apic { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+.studiofoot { display: flex; align-items: center; gap: 8px; padding: 12px 20px 14px; border-top: 1px solid var(--line); }
+.studioask { flex: 1; font-size: var(--fs-sm); color: var(--mute); }
+
+@media (max-width: 820px) {
+  .studio { padding: 0; }
+  .studiocard { width: 100%; height: 100%; border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .studioprev { border-right: 0; border-bottom: 1px solid var(--line); }
+  .studioscene { flex: none; height: min(30vh, 260px); }
+  .studiosizes { display: none; }
+  .studiotools { padding-bottom: 12px; }
+  .studiohead { padding: 10px 16px 4px; }
+  .studioopts { padding: 16px; }
+  .athumbs { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+  .alooks { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+}

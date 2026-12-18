@@ -1,0 +1,128 @@
+/* Quasar · designed and built by Haze */
+/* Chats along the bottom of the screen, like LinkedIn's: the Messaging bar (its list opens up
+   out of it) and one window per open chat. Global is blue, every other chat light yellow. */
+:root {
+  --chat-global: #2563EB; --chat-global-2: #3B82F6; --chat-global-text: #fff;
+  --chat-other: #FDE68A; --chat-other-2: #FEF3C7; --chat-other-text: #422006;
+  --chat-radius: 14px;
+}
+
+.chatbar { position: fixed; right: 0; bottom: 0; z-index: 46; display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 12px;
+  padding: 0 24px 0 0; pointer-events: none; transition: right var(--t-mid) var(--ease); }
+.chatbar > * { pointer-events: auto; }
+/* the Rebuttal Tree takes the right edge: the chats sit to its left, both usable */
+body:has(.treepanel) .chatbar { right: var(--treew, 400px); }
+
+/* ---------------------------------------------------------------- the Messaging bar and its list */
+.msgdock { display: flex; flex-direction: column-reverse; width: 340px; flex: none;
+  background: var(--chrome, var(--bg)); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--chat-radius) var(--chat-radius) 0 0;
+  box-shadow: 0 -2px 24px rgba(0, 0, 0, .28); overflow: hidden; }
+.msgbar { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px 0 10px; flex: none; border: 0; background: none; color: var(--text);
+  font: inherit; text-align: left; cursor: pointer; transition: background-color var(--t-fast); }
+.msgbar:hover { background: var(--raise); }
+.msgbar b { flex: 1; font-size: var(--fs-md); font-weight: 600; letter-spacing: -.005em; }
+.msgme { position: relative; display: grid; flex: none; }
+.msgme .online { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 2px var(--chrome, var(--bg)); }
+.msgbar .navcount { flex: none; }
+.msgchev { width: 18px; height: 18px; color: var(--mute); transition: transform var(--t-mid) var(--ease); }
+.msgdock.open .msgchev { transform: rotate(180deg); }
+.msgdock.open .msgbar { border-top: 1px solid var(--line); }
+
+.chatpop { display: flex; flex-direction: column; height: min(540px, calc(100vh - 150px)); animation: popup var(--t-mid) var(--ease) both; }
+@keyframes popup { from { opacity: 0; transform: translateY(10px); } }
+.chatpop > .chat, .dockbody > .chat { flex: 1; grid-template-columns: minmax(0, 1fr); background: transparent; }
+.chatpop .chlist { border-right: 0; padding: 10px 8px 12px; gap: 0; background: transparent; }
+/* search and New group on one line; New group is a round + */
+.chatpop .chtools { flex-direction: row; align-items: center; gap: 8px; padding: 0 4px 6px; }
+.chatpop .chsearch { flex: 1; height: 36px; }
+.chatpop .newgroup { width: 36px; height: 36px; padding: 0; border-radius: 50%; flex: none; background: var(--raise); color: var(--text); box-shadow: none; }
+.chatpop .newgroup span { display: none; }
+.chatpop .newgroup:hover { background: color-mix(in srgb, var(--accent) 16%, var(--raise)); }
+.chatpop .chlist h3 { margin: 14px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+.chatpop .chitem { gap: 12px; padding: 8px 10px; border-radius: 10px; }
+.chatpop .chtext b { font-size: var(--fs-sm); }
+/* the colours: Global blue, everything else light yellow */
+.chatpop .chav { width: 36px; height: 36px; border-radius: 11px; }
+.chatpop .chav.k-global { background: linear-gradient(135deg, var(--chat-global), var(--chat-global-2)); color: var(--chat-global-text); }
+.chatpop .chav.k-team, .chatpop .chav.k-group { background: linear-gradient(135deg, var(--chat-other), var(--chat-other-2)); color: var(--chat-other-text); }
+.chatpop .chitem:first-of-type:has(.k-global) { margin-top: 2px; background: color-mix(in srgb, var(--chat-global) 9%, transparent); }
+.chatpop .chitem:first-of-type:has(.k-global):hover { background: color-mix(in srgb, var(--chat-global) 15%, transparent); }
+/* New group, inside the list */
+.chatpop .newgroupform .convhead { padding: 6px 10px 10px; }
+.chatpop .newgroupform .convscroll { padding: 6px 10px; }
+
+/* ---------------------------------------------------------------- one window */
+.chatwin { position: relative; display: flex; flex-direction: column; max-height: calc(100vh - 24px); flex: none;
+  background: var(--bg); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--chat-radius) var(--chat-radius) 0 0;
+  box-shadow: 0 -2px 28px rgba(0, 0, 0, .32); overflow: hidden; animation: winin var(--t-mid) var(--ease) both;
+  transition: width var(--t-mid) var(--ease); }
+@keyframes winin { from { transform: translateY(18px); opacity: 0; } }
+.winhead { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 8px 0 12px; flex: none; cursor: pointer; user-select: none; }
+.chatwin.min .winhead { height: 48px; }
+.wintitle { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.wintitle b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); font-weight: 650; }
+.wintitle small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; opacity: .78; }
+.winic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; flex: none; background: rgba(255, 255, 255, .22); }
+.winic .ic { width: 17px; height: 17px; }
+.winav { display: grid; flex: none; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .7); }
+.winhead .navcount { flex: none; background: #EF4444; color: #fff; }
+.winbtns { display: flex; gap: 2px; }
+.winbtns button { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer;
+  opacity: .8; transition: background-color var(--t-fast), opacity var(--t-fast); }
+.winbtns button:hover { opacity: 1; background: rgba(0, 0, 0, .12); }
+.winbtns .ic { width: 16px; height: 16px; stroke-width: 2; }
+
+/* Global: blue */
+.chatwin.k-global { border-color: color-mix(in srgb, var(--chat-global) 70%, transparent); }
+.chatwin.k-global .winhead { background: linear-gradient(120deg, var(--chat-global), var(--chat-global-2)); color: var(--chat-global-text); }
+.chatwin.k-global .winbtns button:hover { background: rgba(255, 255, 255, .18); }
+/* every other chat: light yellow */
+.chatwin.k-chat { border-color: color-mix(in srgb, #EAB308 45%, transparent); }
+.chatwin.k-chat .winhead { background: linear-gradient(120deg, var(--chat-other), var(--chat-other-2)); color: var(--chat-other-text); }
+.chatwin.k-chat .winic { background: rgba(66, 32, 6, .1); }
+.chatwin.k-chat .winav { box-shadow: 0 0 0 2px rgba(255, 255, 255, .9); }
+/* a folded window with something new in it pulses once in a while */
+.chatwin.ping .winhead { animation: ping 2.4s var(--ease) infinite; }
+@keyframes ping { 0%, 70%, 100% { filter: none; } 80% { filter: brightness(1.12) saturate(1.2); } }
+
+.winbody { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.winbody .conv { flex: 1; }
+.winbody .convhead { display: none; }   /* the coloured bar is the header */
+.winbody .convscroll { padding: 8px 14px 12px; }
+.winbody .daysep { margin: 10px 0 6px; }
+.winbody .mbody { max-width: 82%; }
+.winbody .bubble { font-size: var(--fs-sm); padding: 7px 11px 6px; border-radius: 16px; }
+.winbody .msg.head:not(.mine) .bubble { border-top-left-radius: 5px; }
+.winbody .mine.head .bubble { border-top-right-radius: 5px; }
+.chatwin.k-global .winbody .mine .bubble { background: var(--chat-global); color: #fff; }
+.chatwin.k-chat .winbody .mine .bubble { background: var(--chat-other); color: var(--chat-other-text); }
+/* the composer: one pill with a round send button */
+.winbody .composer { position: relative; align-items: center; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+.winbody .composer textarea { min-height: 40px; padding: 9px 14px; border-radius: 20px; background: var(--raise); border-color: transparent; font-size: var(--fs-sm); }
+.winbody .composer textarea:focus { border-color: var(--accent); background: var(--bg); }
+.winbody .composer .btn[type="submit"] { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; font-size: 0; flex: none;
+  background: var(--primary); position: relative; }
+.winbody .composer .btn[type="submit"]::before { content: ''; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4.4 11.4 19.6 4.4l-5.4 15.2-2.6-6.4z'/><path d='m11.6 13.2 3.2-3.2'/></svg>") center / contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4.4 11.4 19.6 4.4l-5.4 15.2-2.6-6.4z'/><path d='m11.6 13.2 3.2-3.2'/></svg>") center / contain no-repeat; }
+.chatwin.k-global .winbody .composer .btn[type="submit"] { background: var(--chat-global); color: #fff; }
+.chatwin.k-chat .winbody .composer .btn[type="submit"] { background: #EAB308; color: var(--chat-other-text); }
+.winbody .composer .btn[type="submit"]:disabled { opacity: .45; }
+.winbody .composer .editing { width: 100%; font-size: var(--fs-xs); }
+.winbody .chempty { font-size: var(--fs-sm); }
+
+/* the corner you drag to resize */
+.winsize { position: absolute; top: 0; left: 0; z-index: 2; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none; }
+.winsize::before { content: ''; position: absolute; top: 5px; left: 5px; width: 7px; height: 7px; border-top: 2px solid currentColor; border-left: 2px solid currentColor;
+  border-top-left-radius: 3px; opacity: 0; transition: opacity var(--t-fast); }
+.chatwin:hover .winsize::before { opacity: .6; }
+.chatwin.k-global .winsize { color: var(--chat-global-text); }
+.chatwin.k-chat .winsize { color: var(--chat-other-text); }
+
+/* a narrow window: the bar shrinks to fit, one chat at a time */
+@media (max-width: 900px) {
+  .chatbar { padding-right: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .msgdock { width: min(300px, calc(100vw - 24px)); border-radius: var(--chat-radius); border-bottom: 1px solid var(--line); }
+  .chatwin { max-width: calc(100vw - 24px); }
+}
+@media print { .chatbar { display: none; } }

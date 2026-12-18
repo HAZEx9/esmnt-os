@@ -1,0 +1,64 @@
+/* Quasar · designed and built by Haze */
+/* The phone: a time clock and nothing else. Also the screen that says why a login cannot use
+   Quasar here (suspended, or the wrong kind of device). */
+.phone { position: fixed; inset: 0; display: flex; flex-direction: column; overflow-y: auto; background: var(--bg); color: var(--text);
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.phead1 { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.phead1 .qmark { width: 22px; height: 22px; }
+.phead1 b { flex: 1; font-size: var(--fs-lg); font-weight: 600; }
+.plink { min-height: 40px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--mute); font-size: var(--fs-md); cursor: pointer; }
+.plink:active { background: var(--raise); }
+
+.pmain { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 440px; margin: 0 auto; padding: 28px 20px 32px; text-align: center; }
+.phello { margin: 0; font-size: var(--fs-xl); font-weight: 600; }
+.pdate { margin: 0; font-size: var(--fs-md); color: var(--mute); }
+.pnow { margin: 18px 0 20px; font-size: 56px; font-weight: 600; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.pcard { width: 100%; padding: 18px; border-radius: var(--radius); background: var(--chrome); border: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; transition: border-color var(--t-mid) var(--ease); }
+.pcard.on { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.pstate { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: var(--fs-md); font-weight: 600;
+  background: var(--raise); color: var(--mute); animation: pillin var(--t-mid) var(--ease) both; }
+.pstate.in { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.pstate.in::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: live 2s ease-in-out infinite; }
+.pshift { font-size: var(--fs-sm); color: var(--mute); }
+.ptimes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 10px; }
+.ptimes div { padding: 10px; border-radius: var(--radius-sm); background: var(--ink); }
+.ptimes span { display: block; font-size: var(--fs-xs); color: var(--mute); }
+.ptimes b { font-size: var(--fs-xl); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ptimes b.bad { color: var(--bad); }
+
+/* breaks, thumb-sized */
+.pbreaks { width: 100%; margin-top: 18px; text-align: left; }
+.pbreaks h2 { margin: 0 0 10px; font-size: var(--fs-sm); font-weight: 600; color: var(--mute); }
+.pbreaks .brks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pbreaks .brkbtn { min-height: 52px; padding: 8px 12px; font-size: var(--fs-md); border-radius: var(--radius-sm); justify-content: center; }
+
+/* the one button: big enough to hit without looking */
+.pbig { width: 100%; min-height: 72px; margin-top: 22px; border: 0; border-radius: 18px; cursor: pointer;
+  background: var(--primary); color: var(--btn-text); font-size: var(--fs-2xl); font-weight: 600;
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.pbig:active:not(:disabled) { transform: scale(.97); }
+.pbig.out { background: var(--chrome); color: var(--text); border: 2px solid var(--line); }
+.pbig:disabled { opacity: .6; }
+.pwhy { margin: 22px 0 0; font-size: var(--fs-md); color: var(--mute); }
+.pnote { margin: auto 0 0; padding-top: 28px; font-size: var(--fs-sm); color: var(--mute); }
+
+.phone.blocked .pmain { justify-content: center; gap: 12px; }
+.phone.blocked .qmark { width: 40px; height: 40px; margin-bottom: 8px; }
+.phone.blocked h1 { font-size: var(--fs-xl); }
+.phone.blocked p { margin: 0 0 12px; max-width: 34ch; color: var(--mute); line-height: 1.6; }
+
+/* the phone with its tabs: Clock, Chat, Requests, News */
+.phone.tabbed { overflow: hidden; }
+.pbody { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.pbody.t-global, .pbody.t-chat, .pbody.t-requests, .pbody.t-news { overflow: hidden; }
+.ptabs { display: grid; grid-template-columns: repeat(5, 1fr); flex: none; border-top: 1px solid var(--line); background: var(--chrome);
+  padding-bottom: env(safe-area-inset-bottom); }
+.ptabs button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px;
+  border: 0; background: none; color: var(--mute); font: inherit; font-size: 11px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ptabs button .ic { width: 22px; height: 22px; }
+.ptabs button.on { color: var(--accent); }
+.ptabs button:active .ic { transform: scale(.9); }
+.ptabs .navcount { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; font-size: 10px; }
+.pbody .page { padding: 16px; }

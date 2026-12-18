@@ -1,0 +1,44 @@
+/* Quasar · designed and built by Haze */
+/* Admin: settings laid out as a column of cards. */
+.settings .setrow, .settings .setcard {
+  display: flex; align-items: center; gap: 16px; max-width: 560px; margin: 0 0 12px;
+  background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px;
+}
+.settings .setcard { display: block; }
+.setrow > div { flex: 1; }
+.setrow strong, .setcard strong { display: block; font-size: var(--fs-md); font-weight: 600; }
+.setrow p, .setcard p, .shiftrow p { margin: 3px 0 0; font-size: var(--fs-md); color: var(--mute); line-height: 1.5; }
+.setcard .btn { margin-top: 12px; }
+.setcard.danger { border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.btn.ghost.danger, .btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.setinput { font: inherit; font-size: var(--fs-md); color: var(--text); width: 96px; padding: 7px 9px;
+  background: var(--raise); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.setinput.wide { width: 180px; font-weight: 600; }
+.setinput:focus { outline: none; border-color: var(--focus); }
+.setinput:disabled { opacity: .6; }
+.shiftrow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.shiftrow:first-of-type { margin-top: 10px; }
+.shiftrow > div { flex: 1; min-width: 160px; }
+.shiftpair { display: flex; gap: 6px; }
+.shiftpair .setinput { width: 132px; }
+.toggle { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: var(--fs-md); cursor: pointer; }
+.toggle:first-of-type { margin-top: 10px; }
+.toggle input { width: 17px; height: 17px; accent-color: var(--accent2); }
+.importres { margin-top: 10px !important; color: var(--text) !important; }
+
+/* Admin › Appearance */
+.approw { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: var(--s3); }
+.apptext { flex: 1; min-width: 200px; }
+.apptext p { margin: 3px 0 0; font-size: var(--fs-sm); }
+.appbtns { display: flex; gap: 8px; }
+.tonepick { display: flex; gap: 8px; flex-wrap: wrap; }
+.tone { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 168px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--ink); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color var(--t-fast), background-color var(--t-fast); }
+.tone:hover { border-color: var(--hair); }
+.tone.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--ink)); }
+.tone b { font-size: var(--fs-md); font-weight: 600; }
+.tone small { font-size: var(--fs-xs); color: var(--mute); }
+.toneprev { display: flex; gap: 6px; margin-bottom: 8px; }
+/* each preview shows its own style, whatever the sidebar is set to */
+.tone.t-subtle .gicon { background: color-mix(in srgb, var(--gt) 8%, transparent); color: color-mix(in srgb, var(--gt) 50%, var(--text)); }
+.tone.t-plain .gicon { background: var(--raise); color: var(--text); }

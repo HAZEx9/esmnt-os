@@ -1,0 +1,51 @@
+/* Quasar · designed and built by Haze */
+/* My profile: a header with who you are, then cards for your details, your team, your
+   sign-in and this device's preferences. */
+
+.profhero { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: var(--s5); padding: 22px 24px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 10%, var(--chrome)), var(--chrome) 60%); }
+.profav { position: relative; flex: none; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  box-shadow: 0 0 0 3px var(--chrome), 0 0 0 5px color-mix(in srgb, var(--accent) 45%, transparent); transition: transform var(--t-fast) var(--ease); }
+.profav:hover { transform: scale(1.04); }
+.profedit { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); padding: 2px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600;
+  background: var(--primary); color: #fff; opacity: 0; transition: opacity var(--t-fast); }
+.profav:hover .profedit, .profav:focus-visible .profedit { opacity: 1; }
+.profwho { flex: 1; min-width: 220px; }
+.profwho h1 { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -.01em; }
+.profwho p { margin: 4px 0 10px; color: var(--mute); font-size: var(--fs-md); }
+.proftags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ptag { padding: 3px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.ptag.gold { background: color-mix(in srgb, var(--miss) 16%, transparent); color: var(--miss); }
+.ptag.soft { background: var(--raise); color: var(--text); font-weight: 500; }
+
+.profgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); align-items: start; }
+.profcard { display: flex; flex-direction: column; gap: 10px; }
+.profcard > header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 2px; }
+.profcard > header h2 { flex: 1; margin: 0; font-size: var(--fs-md); font-weight: 600; }
+.profcard > header small { font-size: var(--fs-xs); color: var(--mute); }
+
+.profdl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.profdl dt { font-size: var(--fs-xs); color: var(--mute); }
+.profdl dd { margin: 2px 0 0; font-size: var(--fs-md); overflow-wrap: anywhere; }
+
+.profsub { margin: 6px 0 0; font-size: var(--fs-xs); font-weight: 600; color: var(--mute); }
+.profteam { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.profperson, .profrow { display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: var(--radius-sm); }
+.profperson b, .profrow b { display: block; font-size: var(--fs-sm); font-weight: 600; }
+.profperson small, .profrow small { display: block; font-size: var(--fs-xs); color: var(--mute); }
+.profperson .av { width: 32px; height: 32px; font-size: var(--fs-xs); }
+.proflink { align-self: flex-start; }
+.profico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--raise); color: var(--mute); }
+.profico .ic { width: 16px; height: 16px; }
+.profacts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.profpref { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 6px 0; }
+.profpref + .profpref { border-top: 1px solid var(--line); padding-top: 12px; }
+.profpref > span { font-size: var(--fs-sm); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .profgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .profdl { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,281 @@
+/* Quasar · designed and built by Haze */
+/* The frame: one sidebar with every section under its group's name, and a slim header over
+   the page saying where you are, with your clock. Groups fold away; on a computer it rests
+   as icons and widens on hover; Ctrl+K / ⌘K jumps anywhere. Under 900px the sidebar becomes a drawer and
+   a tab bar along the bottom holds the places people go most. */
+.shell { position: fixed; inset: 0; display: grid; grid-template-columns: var(--sidew) minmax(0, 1fr); background: var(--bg);
+  transition: grid-template-columns var(--t-mid, .2s) var(--ease, ease); }
+.main { display: grid; grid-template-rows: var(--barh) minmax(0, 1fr); min-width: 0; min-height: 0; }
+.stage { overflow: auto; min-width: 0; }
+
+/* ---- sidebar ---- */
+.side {
+  display: flex; flex-direction: column; min-height: 0; min-width: 0; z-index: 40; overflow: hidden;
+  background: var(--rail); border-right: 1px solid var(--line);
+}
+/* on a computer it rests at 64px and widens over the page, so nothing behind it moves; its
+   pop-outs (notifications) may show past its edge */
+.shell.desk { grid-template-columns: 64px minmax(0, 1fr); }
+.desk .side { position: relative; width: 248px; overflow: visible; transition: width var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease); }
+.desk:not(.rail) .side { box-shadow: 12px 0 32px rgba(0, 0, 0, .22); }
+.desk.rail .side { width: 64px; }
+.sidehead { display: flex; align-items: center; height: var(--barh); padding: 0 10px 0 18px; flex: none; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; color: var(--text); text-decoration: none; }
+.brand .qmark { width: 22px; height: 22px; flex: none; }
+.brand b { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.brand .sidelock { width: 140px; flex: none; color: var(--text); }
+.iconbtn {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--mute); cursor: pointer;
+}
+.iconbtn:hover { background: var(--raise); color: var(--text); }
+.ic, .iconbtn .ic, .sideitem .ic, .searchbtn .ic, .tab .ic, .cmdk .ic {
+  width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* the way into the palette */
+.searchbtn {
+  display: flex; align-items: center; gap: 10px; margin: 12px 10px 4px; min-height: 36px; padding: 0 10px; flex: none;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--chrome); color: var(--mute);
+  font-size: var(--fs-md); cursor: pointer; text-align: left;
+}
+.searchbtn span { flex: 1; white-space: nowrap; }
+.searchbtn:hover { border-color: var(--hair); color: var(--text); }
+kbd {
+  font: 500 var(--fs-xs) / 1 var(--font-body); padding: 3px 6px; border-radius: 4px;
+  background: var(--raise); border: 1px solid var(--line); color: var(--mute); white-space: nowrap;
+}
+
+/* groups: a header that folds them, the items sliding open and shut */
+.sidenav { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 10px 16px; }
+.navgroup + .navgroup { margin-top: 2px; }
+/* a group's heading is a row of its own: a tile in the group's colour, the name, what is waiting, a chevron */
+.navlabel {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 0 8px; margin-bottom: 1px;
+  background: none; border: 0; border-radius: var(--radius-sm); cursor: pointer; text-align: left;
+  font-size: var(--fs-md); font-weight: 600; color: color-mix(in srgb, var(--text) 82%, var(--mute));
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+/* each group in its own colour, so you can tell Books from HR at a glance */
+.g-products { --gc: var(--c-products); --gt: #9D7BFF; }
+.g-books { --gc: var(--c-books); --gt: #F5C400; }
+.g-hr    { --gc: var(--c-hr);    --gt: #2EB82E; }
+.g-it    { --gc: var(--c-it);    --gt: #1E6FFF; }
+.g-ops   { --gc: var(--c-ops);   --gt: #FF7A00; }
+.g-sales { --gc: var(--c-sales); --gt: #8E44EC; }
+.g-comms { --gc: var(--c-comms); --gt: #E53935; }
+.g-games { --gc: var(--c-games); --gt: #FF3DA5; }
+.g-admin { --gc: var(--mute);    --gt: #00BCD4; }
+.navlabel:hover { background: var(--raise); color: var(--text); }
+.navlabel:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* each group's tile: a light tint of its colour, with the icon in the colour itself
+   (nudged towards the text colour so yellow and cyan still read in the light theme) */
+.gicon { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 8px;
+  color: color-mix(in srgb, var(--gt, #596273) 82%, var(--text)); background: color-mix(in srgb, var(--gt, #596273) 17%, transparent);
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.gicon .ic { width: 15px; height: 15px; }
+/* Appearance › Sidebar icons: a fainter tint, or plain white (the ring for where you are follows) */
+[data-navtone="subtle"] .side .gicon { background: color-mix(in srgb, var(--gt) 8%, transparent); color: color-mix(in srgb, var(--gt) 50%, var(--text)); }
+[data-navtone="subtle"] .side .navlabel:hover .gicon { background: color-mix(in srgb, var(--gt) 14%, transparent); }
+[data-navtone="plain"] .side .gicon { background: var(--raise); color: var(--text); }
+[data-navtone="plain"] .side .navlabel:hover .gicon { background: color-mix(in srgb, var(--text) 14%, var(--raise)); }
+[data-navtone="plain"] .rail .navgroup.here .gicon { box-shadow: 0 0 0 2px var(--rail, var(--bg)), 0 0 0 3.5px var(--text); }
+.navlabel:hover .gicon { background: color-mix(in srgb, var(--gt, #596273) 26%, transparent); }
+.navlabel:active .gicon { transform: scale(.92); }
+.gname { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.navlabel .chev { width: 14px; height: 14px; flex: none; color: var(--mute); opacity: .7; transform: rotate(90deg); transition: transform var(--t-mid) var(--ease), opacity var(--t-fast); }
+.navlabel:hover .chev { opacity: 1; }
+.navgroup.folded .navlabel .chev { transform: rotate(0deg); }
+/* the group you are in: a soft wash of its colour and its name in full */
+.navgroup.here .navlabel { color: var(--text); background: color-mix(in srgb, var(--gc, var(--accent)) 9%, transparent); }
+.navgroup.here .navlabel:hover { background: color-mix(in srgb, var(--gc, var(--accent)) 14%, transparent); }
+.navgroup:not(.folded) .navlabel { color: var(--text); }
+/* the open group's items hang under its tile */
+.navgroup:not(.folded) .navitems > div { padding-left: 18px; margin-bottom: 4px; }
+.navitems { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--t-mid) var(--ease), opacity var(--t-mid) var(--ease); }
+/* the clip leaves room for the active outline (margin out, padding back in) */
+.navitems > div { overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: 1px; margin: 0 -10px; padding: 0 10px; }
+.navgroup.folded .navitems { grid-template-rows: 0fr; opacity: 0; }
+/* folded groups sit closer; the one you are in keeps an outline on its name so you never lose your place */
+/* a pinned group's name gets a small dot after it */
+.navgroup.pinned .gname::after { content: ''; display: inline-block; width: 4px; height: 4px; margin: 0 0 2px 7px; border-radius: 50%;
+  background: currentColor; opacity: .6; vertical-align: middle; }
+
+.sideitem {
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 10px; border-radius: var(--radius-sm);
+  color: var(--mute); text-decoration: none; font-size: var(--fs-md);
+}
+.sideitem b { flex: 1; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sideitem:hover { color: var(--text); background: var(--raise); }
+/* the page you are on: a thin blue outline, no fill and no edge bar. Drawn as an inset shadow
+   so it takes no room and nothing shifts; it fades in as you arrive. */
+.sideitem.on { color: var(--text); background: transparent; box-shadow: inset 0 0 0 1px var(--accent); animation: outlinein var(--t-mid) var(--ease) both; }
+.sideitem.on:hover { background: var(--raise); }
+.sideitem.on .ic { color: var(--accent); }
+@keyframes outlinein { from { box-shadow: inset 0 0 0 1px transparent; } to { box-shadow: inset 0 0 0 1px var(--accent); } }
+
+/* what is waiting on you */
+.navcount {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; flex: none;
+  border-radius: 999px; background: var(--badge); color: #fff;
+  font: 600 var(--fs-xs) / 1 var(--font-body); font-style: normal;
+}
+.navlabel .navcount { margin-left: auto; }
+
+.sidefoot { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px 10px; border-top: 1px solid var(--line); flex: none; }
+
+.sidefoot .searchbtn { margin: 0 0 4px; }   /* at the foot of the sidebar, with notifications and you */
+
+/* ---- on a computer: the icons sit in the same place slim or wide, the names come and go ---- */
+.desk .sidehead { height: auto; padding: 12px 10px 10px 10px; overflow: hidden; }
+.desk .brandbtn { margin: 0; padding: 8px; }
+.desk .brandbtn .qmark { width: 26px; height: 26px; }
+.desk .navgroup { position: relative; }
+.desk .navgroup + .navgroup { margin-top: 4px; }
+.desk .navlabel { min-height: 44px; padding: 0 10px 0 4px; }
+.desk .navlabel .gicon { width: 34px; height: 34px; border-radius: 10px; }
+.desk .navlabel .gicon .ic { width: 18px; height: 18px; }
+.desk .sidefoot { gap: 6px; padding: 10px 11px 12px; }
+.desk .sidefoot .searchbtn, .desk .sidefoot .bell, .desk .sidefoot .accbtn {
+  position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; min-height: 0; margin: 0; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--chrome); color: var(--mute); cursor: pointer; overflow: hidden;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.desk .sidefoot .bell { overflow: visible; }
+.desk .sidefoot .bell b { overflow: hidden; white-space: nowrap; }
+.desk .sidefoot .accbtn { padding: 0 5px; }
+.desk .sidefoot .searchbtn:hover, .desk .sidefoot .bell:hover, .desk .sidefoot .accbtn:hover { background: var(--raise); border-color: var(--hair); color: var(--text); }
+.desk .sidefoot .accbtn .astro { width: 28px; height: 28px; flex: none; }
+.desk .sidefoot .accbtn.on { border-color: var(--accent); }
+.desk .sidefoot .accbtn.on .astro { box-shadow: none; }
+.desk:not(.rail) :is(.brand b, .brand .sidelock, .gname, .navlabel .chev, .navlabel .navcount, .searchbtn span, .searchbtn kbd, .bell b, .acclbl) { animation: fade var(--t-mid) var(--ease) both; }
+
+/* slim: names hidden, what is waiting as a small count on the tile */
+.rail :is(.brand b, .brand .sidelock, .searchbtn span, .searchbtn kbd, .bell b, .acclbl, .navlabel .gname, .navlabel .chev, .navlabel .navcount) { display: none; }
+.rail .navgroup.here .navlabel { background: none; }
+.rail .navgroup.here .gicon { box-shadow: 0 0 0 2px var(--rail, var(--bg)), 0 0 0 3.5px var(--gt); }   /* where you are: a ring round your group's tile */
+.rail .bellcount { position: absolute; top: -6px; right: -6px; margin: 0; box-shadow: 0 0 0 2px var(--rail, var(--bg)); }
+.railcount { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--rail, var(--bg)); }   /* a ring, so a red count stands off a red tile */
+/* The Quasar mark in the sidebar: on hover the star grows a little and the ring swooshes round
+   it once, always to the end (AppShell); a press squeezes it. */
+.brandbtn { border: 0; background: none; cursor: pointer; font: inherit; text-align: left; padding: 6px 8px; margin-left: -8px; border-radius: var(--radius-sm);
+  transition: background-color var(--t-fast) var(--ease); }
+.brandbtn:hover { background: var(--raise); }
+.brandbtn .markspin { display: grid; place-items: center; flex: none; transition: transform var(--t-fast) var(--ease); }
+.brandbtn:active .markspin { transform: scale(.88); }
+
+/* ---- header ---- */
+.bar {
+  display: flex; align-items: center; gap: 12px; padding: 0 24px; min-width: 0;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.crumb { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1; font-size: var(--fs-md); }
+.crumb span { color: var(--mute); white-space: nowrap; }
+.crumb span::after { content: '/'; margin-left: 8px; color: var(--hair); }
+.crumb b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- the phone's tab bar (hidden on wider screens) ---- */
+.tabbar { display: none; }
+
+/* ---- the palette ---- */
+.cmdk { position: fixed; inset: 0; z-index: 80; display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; }
+.cmdkscrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .55); animation: fade var(--t-mid) ease both; }
+.cmdkcard {
+  position: relative; width: 100%; max-width: 560px; max-height: 70vh; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  animation: grow var(--t-mid) var(--ease) both;
+}
+.cmdkin { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--line); color: var(--mute); }
+.cmdkin input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: transparent; color: var(--text); font-size: var(--fs-lg); }
+.cmdkin input::placeholder { color: var(--mute); }
+.cmdklist { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+.cmdklist li { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 10px; border-radius: var(--radius-sm); color: var(--text); cursor: pointer; }
+.cmdklist li .ic { color: var(--mute); }
+.cmdklist li span { flex: 1; font-size: var(--fs-md); }
+.cmdklist li small { font-size: var(--fs-sm); color: var(--mute); }
+.cmdklist li.on { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.cmdklist li.on .ic { color: var(--accent); }
+.cmdklist .cmdkempty { justify-content: center; color: var(--mute); cursor: default; }
+.cmdkfoot { display: flex; gap: 16px; padding: 8px 14px; border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--mute); }
+.cmdkfoot kbd { margin-right: 3px; }
+
+/* the Quasar mark */
+
+/* ---- your account ---- */
+.acc { position: relative; }
+.accbtn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 4px 8px; border-radius: var(--radius-sm); background: none; border: 0; cursor: pointer; text-align: left; }
+.accbtn { color: inherit; text-decoration: none; }
+.accbtn:hover { background: var(--raise); }
+.accbtn.on .av { box-shadow: 0 0 0 2px var(--rail, var(--bg)), 0 0 0 3.5px var(--accent); }
+.av { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--raise); border: 1px solid var(--line); font-size: var(--fs-xs); font-weight: 600; color: var(--text); }
+.acclbl { flex: 1; min-width: 0; font-size: var(--fs-md); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.accpanel {
+  position: absolute; bottom: 0; left: calc(100% + 8px); width: 260px; z-index: 60;
+  display: flex; flex-direction: column; gap: 8px; padding: 14px;
+  background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.acchead b { display: block; font-size: var(--fs-md); font-weight: 600; }
+.acchead small { display: block; font-size: var(--fs-sm); color: var(--mute); overflow-wrap: anywhere; }
+
+/* ---- the ask dialog ---- */
+.ask { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; }
+.askscrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .55); }
+.askcard { position: relative; width: 100%; max-width: 440px; max-height: calc(100% - 32px); display: flex; flex-direction: column;
+  background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.askhead { display: flex; align-items: center; padding: 16px 20px 12px; }
+.askhead h2 { flex: 1; font-size: var(--fs-lg); }
+.close { display: grid; place-items: center; min-width: 32px; min-height: 32px; background: none; border: 0; border-radius: var(--r-sm); color: var(--mute); font-size: var(--fs-lg); cursor: pointer; }
+.close:hover { background: var(--raise); color: var(--text); }
+.askbody { overflow-y: auto; padding: 4px 20px 4px; }
+.askintro { margin: 0 0 14px; font-size: var(--fs-md); color: var(--mute); white-space: pre-line; }
+.askerr { margin: 0 0 12px; font-size: var(--fs-sm); color: var(--bad); }
+.askpair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.askfoot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px 18px; }
+
+.scrim { display: none; }
+
+/* ---- under 900px: the sidebar is a drawer, the tab bar holds the way around ---- */
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); --sidew: 288px; }
+  .main { grid-template-rows: var(--barh) minmax(0, 1fr) auto; }
+  .side {
+    position: fixed; top: 0; bottom: 0; left: 0; width: min(288px, 85vw);
+    transform: translateX(-100%); visibility: hidden; transition: transform .22s var(--ease), visibility 0s linear .22s;
+    box-shadow: var(--shadow);
+  }
+  .menu-open .side { transform: none; visibility: visible; transition: transform .22s var(--ease); }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(0, 0, 0, .5); opacity: 0; pointer-events: none; transition: opacity .22s; }
+  .menu-open .scrim { opacity: 1; pointer-events: auto; }
+  .bar { padding: 0 16px; gap: 8px; }
+  .sideitem { min-height: 40px; }
+  .menu-open .sideitem { animation: rise var(--t-mid) var(--ease) both; }
+  .accpanel { position: fixed; left: 12px; right: 12px; bottom: 72px; width: auto; }
+  .askpair { grid-template-columns: 1fr; }
+
+  .tabbar {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: var(--rail); border-top: 1px solid var(--line);
+  }
+  .tab {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 48px;
+    border: 0; border-radius: var(--radius-sm); background: none; color: var(--mute); text-decoration: none; cursor: pointer;
+    font-size: var(--fs-xs); font-weight: 500;
+  }
+  .tab .ic { width: 22px; height: 22px; transition: transform var(--t-mid) var(--ease); }
+  .tab.on { color: var(--accent); }
+  .tab.on .ic { transform: translateY(-1px) scale(1.06); }
+  .tab:active .ic { transform: scale(.92); }
+  .tab .navcount { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; }
+  .cmdk { padding-top: 8vh; }
+}
+@media (max-width: 480px) { .crumb span { display: none; } }
+
+/* a locked entry (the wheel while switched off): there, greyed, with a lock, opening nothing */
+.sideitem.locked { opacity: .45; cursor: not-allowed; }
+.sideitem.locked:hover { background: transparent; color: var(--mute); }
+.sideitem .lockic { width: 14px; height: 14px; flex: none; }
+/* a sub-menu inside a group (Admin › More › Mini-games) */
+.subnav { display: grid; }
+button.sideitem.subhead { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.sideitem .subchev { width: 14px; height: 14px; flex: none; transition: transform var(--t-fast, .15s); }
+.sideitem .subchev.open { transform: rotate(90deg); }

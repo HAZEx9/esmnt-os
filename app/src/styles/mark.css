@@ -1,0 +1,145 @@
+/* Quasar · designed and built by Haze */
+/* The Quasar mark (Event Horizon) and the loading page. Each moving group holds an invisible
+   circle centred on the mark, so fill-box + center lands on (0,0) in every browser. With no
+   animation (or reduced motion) the still mark shows. */
+.qmark { display: block; position: relative; }
+.qmark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.qmark :is(.qplay, .qaura, .qjets, .qdisc, .qhalo, .qhm, .qjm) { transform-box: fill-box; transform-origin: center; }
+/* still (idle, or reduced motion): the wrap masks show everything, the head and flash are hidden */
+.qmark .qwrap { stroke-dasharray: 100 102; stroke-dashoffset: 0; }
+.qmark :is(.qhead, .qhflash) { opacity: 0; }
+.qmark .qhead { offset-path: path('M-92 0A92 19 0 1 0 92 0A92 19 0 1 0-92 0Z'); offset-rotate: 0deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The black hole itself never turns, flips, tilts or scales: the halo, black centre, rim and
+     disc shapes stay still. Only light moves: the textured rings of the disc flow round the globe
+     (inner rings faster), the light on the halo ring runs round inside the halo shape (.qspin,
+     clipped to it), and the jets and glow breathe (opacity only). The wrap-in only moves masks. */
+  .qmark .qflow ellipse { animation: qflow 4s linear infinite; }   /* each ring sets its own speed inline */
+  .qmark .qspin { transform-box: fill-box; transform-origin: center; animation: qspin 7s linear infinite; }
+  .qmark .qjets { animation: qbreathe 4.8s ease-in-out infinite; }
+  .qmark .qaura { animation: qglow 4.8s ease-in-out infinite; }
+
+  /* swoosh: the flow rushes for a moment (qhold only times onEnd) */
+  .qmark.swoosh .qplay { animation: qhold 900ms linear; }
+  .qmark.swoosh .qflow ellipse { animation-duration: .9s !important; }
+  .qmark.swoosh .qspin { animation-duration: 1.4s; }
+
+  /* intro and load, the wrap-in: the bare globe; a bright head runs round it laying the disc like a
+     ribbon; the halo flashes and blooms out from the globe; the jets fire; the flow starts */
+  .qmark:is(.intro, .load) .qwrap { animation: qwrap 1.25s cubic-bezier(.65, 0, .25, 1) both; }
+  .qmark:is(.intro, .load) .qhead { animation: qhead 1.25s cubic-bezier(.65, 0, .25, 1) both; }
+  .qmark:is(.intro, .load) .qhm { animation: qbloom .7s cubic-bezier(.2, .9, .3, 1.2) .85s both; }
+  .qmark:is(.intro, .load) .qhflash { animation: qflash .9s ease-out .85s both; }
+  .qmark:is(.intro, .load) .qjm { animation: qfire .55s cubic-bezier(.2, .8, .2, 1) 1.1s both; }
+  .qmark:is(.intro, .load) .qaura { animation: qauraIn 1s ease-out 1s both, qglow 4.8s ease-in-out 2s infinite; }
+  .qmark:is(.intro, .load) .qflow { animation: qfade .5s ease 1s both; }
+  /* load: then the flow runs fast and the jets and glow pulse until it is done */
+  .qmark.load .qflow ellipse { animation-duration: 1.2s !important; }
+  .qmark.load .qspin { animation-duration: 2.2s; }
+  .qmark.load .qjets { animation: qbreathe 1.1s ease-in-out infinite; }
+  .qmark.load .qaura { animation: qauraIn 1s ease-out 1s both, qglow 1.1s ease-in-out 2s infinite; }
+}
+@keyframes qhold { from, to { opacity: 1; } }
+@keyframes qflow { to { stroke-dashoffset: -100; } }
+@keyframes qspin { to { transform: rotate(-360deg); } }
+@keyframes qbreathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes qglow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes qfade { from { opacity: 0; } }
+@keyframes qwrap { from { stroke-dashoffset: 101; stroke-width: 8; } 60% { stroke-width: 30; } to { stroke-dashoffset: 0; stroke-width: 60; } }
+@keyframes qhead { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes qbloom { from { transform: scale(.56); } to { transform: none; } }
+@keyframes qflash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes qfire { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes qauraIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- the loading page: over everything while Quasar starts, then it fades away ---- */
+.loadpage { position: fixed; inset: 0; z-index: 9000; display: grid; place-content: center; justify-items: center; gap: 18px;
+  background: var(--bg); color: var(--text); transition: opacity 320ms ease, visibility 320ms; }
+.loadpage.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.loadpage .qmark { width: 148px; height: 148px; }
+.loadpage .loadword { width: 200px; }
+
+/* ---- a mark waiting to be seen (the login lockup until the loading page leaves): held on the first
+   frame of its wrap-in, the bare globe ---- */
+.qmark.qwait, .qmark.qwait *, .oslock.qwait, .oslock.qwait * { animation-play-state: paused !important; }
+
+/* ESMNT OS: the atom-star (BrandMark). Still by default. Every moving part uses transform, opacity
+   or a one-off stroke draw, so it stays smooth on phones. With reduced motion everything shows in
+   its finished state. */
+.bmark { display: block; position: relative; overflow: visible; }
+.bmark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bmark .bglow { opacity: 0; filter: blur(12px); }
+.bmark :is(.bsym, .bglow, .bstar) { transform-box: fill-box; transform-origin: center; }
+.bmark .bdraw { opacity: 0; stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 1 1; }
+.bmark .borbits { opacity: 0; }
+.bmark .bring { stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: .32; stroke-dasharray: 1 1; }
+.bmark:is(.intro, .load, .live) .borbits { opacity: 1; }
+.bmark.live .bring { opacity: .2; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* intro and load: the star is traced as a violet line while it turns into place, then fills with
+     a little overshoot and a flash; the orbits draw round it and the sparks start flying */
+  .bmark:is(.intro, .load) .bstar { animation: bturnin 1.25s cubic-bezier(.3, .7, .2, 1) both; }
+  .bmark:is(.intro, .load) .bdraw { animation: bdraw 1.25s cubic-bezier(.6, .1, .3, 1) both; }
+  .bmark:is(.intro, .load) .bsym { animation: bfill 700ms cubic-bezier(.2, .9, .3, 1.35) 650ms both; }
+  .bmark:is(.intro, .load) .bglow { animation: bflash 1s ease-out 950ms both; }
+  .bmark:is(.intro, .load) .bring { animation: bring 1.1s cubic-bezier(.6, .1, .3, 1) both; }
+  .bmark:is(.intro, .load) .o1 .bring { animation-delay: 150ms; }
+  .bmark:is(.intro, .load) .o2 .bring { animation-delay: 300ms; }
+  .bmark:is(.intro, .load) .bspark { animation: bsparkin 600ms ease-out 900ms both; }
+  /* load: then the star keeps slowly turning, the glow breathes and the sparks keep orbiting */
+  .bmark.load .bstar { animation: bturnin 1.25s cubic-bezier(.3, .7, .2, 1) both, bturn 16s linear 1.25s infinite; }
+  .bmark.load .bglow { animation: bflash 1s ease-out 950ms both, bbreathe 2s ease-in-out 1.95s infinite; }
+  .bmark.load .bring { animation: bring 1.1s cubic-bezier(.6, .1, .3, 1) both, bringpulse 2s ease-in-out 1.95s infinite; }
+  .bmark.live .bspark { animation: bsparkin 600ms ease-out both; }
+  /* swoosh: one full spin with a pulse and a flash */
+  .bmark.swoosh .bstar { animation: bspin 800ms cubic-bezier(.5, 0, .2, 1); }
+  .bmark.swoosh .bsym { animation: bpulse 800ms cubic-bezier(.2, .8, .2, 1); }
+  .bmark.swoosh .bglow { animation: bflash 800ms ease-out; }
+}
+@keyframes bturnin { from { transform: rotate(-120deg) scale(.82); } }
+@keyframes bturn { to { transform: rotate(360deg); } }
+@keyframes bspin { to { transform: rotate(360deg); } }
+@keyframes bdraw { 0% { opacity: 1; stroke-dashoffset: 1; } 60% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+@keyframes bfill { from { opacity: 0; transform: scale(.86); } }
+@keyframes bring { from { stroke-dashoffset: 1; opacity: 0; } 30% { opacity: .5; } }
+@keyframes bringpulse { 0%, 100% { opacity: .32; } 50% { opacity: .55; } }
+@keyframes bsparkin { from { opacity: 0; } }
+@keyframes bbreathe { 0%, 100% { opacity: .1; } 50% { opacity: .75; } }
+@keyframes bpulse { 50% { transform: scale(1.12); } }
+@keyframes bflash { 0% { opacity: 0; } 30% { opacity: .9; } 100% { opacity: 0; } }
+
+/* ---- the ESMNT OS lockup (EsmntOsLockup): star, ESMNT, divider, violet OS ---- */
+.oslock { display: block; color: var(--text, #F2F4F7); }
+.oslock > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.oslock .ldiv { opacity: .32; }
+.oslock :is(.llet, .ldiv) { transform-box: fill-box; transform-origin: center; }
+.oslock :is(.lo, .ls) { stroke-dasharray: 1 1; }
+.oslock .lshine { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* the letters rise one by one out of an invisible floor, the divider grows, OS writes itself,
+     then a light sweeps across the words (and again now and then while it sits there) */
+  .oslock.intro .llet { animation: lrise 620ms cubic-bezier(.2, .9, .3, 1.2) both; }
+  .oslock.intro .l0 { animation-delay: 650ms; }
+  .oslock.intro .l1 { animation-delay: 730ms; }
+  .oslock.intro .l2 { animation-delay: 810ms; }
+  .oslock.intro .l3 { animation-delay: 890ms; }
+  .oslock.intro .l4 { animation-delay: 970ms; }
+  .oslock.intro.nosym .llet { animation-duration: 560ms; }
+  .oslock.intro .ldiv { animation: lgrow 480ms cubic-bezier(.2, .9, .3, 1.2) 1.15s both; }
+  .oslock.intro .lo { animation: lwrite 520ms cubic-bezier(.6, .1, .3, 1) 1.3s both; }
+  .oslock.intro .ls { animation: lwrite 560ms cubic-bezier(.6, .1, .3, 1) 1.5s both; }
+  .oslock.intro .lshine { animation: lshine 1s cubic-bezier(.5, 0, .3, 1) 2s both, lshineagain 8s ease-in-out 5s infinite; }
+}
+@keyframes lrise { from { transform: translateY(130px); } }
+@keyframes lgrow { from { transform: scaleY(0); opacity: 0; } }
+@keyframes lwrite { from { stroke-dashoffset: 1; } }
+@keyframes lshine { 0% { opacity: 1; transform: translateX(0); } 97% { opacity: 1; } 100% { opacity: 0; transform: translateX(1400px); } }
+@keyframes lshineagain { 0% { opacity: 1; transform: translateX(0); } 13.5% { opacity: 1; } 14%, 100% { opacity: 0; transform: translateX(1400px); } }
+
+/* the sidebar mark spins when you point at it */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brandbtn:hover .bmark .bstar { animation: bspin 900ms cubic-bezier(.5, 0, .2, 1); }
+  .brandbtn:hover .bmark .bglow { animation: bflash 900ms ease-out; }
+}

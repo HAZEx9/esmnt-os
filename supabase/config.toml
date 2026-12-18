@@ -1,0 +1,25 @@
+# ESMNT OS on Supabase. Used by the Supabase CLI (`supabase link`, `supabase db push`,
+# `supabase functions deploy`). See DEPLOY.md for the order to run things in.
+project_id = "esmnt-os"
+
+[auth]
+site_url = "https://os.esmnt.com"
+additional_redirect_urls = ["http://localhost:5173"]
+# staff logins are made by ESMNT OS (Users & logins), never by signing up
+enable_signup = false
+minimum_password_length = 12
+
+[auth.email]
+enable_signup = false
+
+# two-step sign-in with an authenticator app, required for everyone by the database
+[auth.mfa]
+max_enrolled_factors = 10
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+# the website's forms reach this with no sign-in; it checks origin, limits and spam itself
+[functions.intake]
+verify_jwt = false

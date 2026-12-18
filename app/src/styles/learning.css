@@ -1,0 +1,114 @@
+/* Quasar · designed and built by Haze */
+/* HR › L&D and the course game. Carried over from the first version. */
+.ldcourses { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.ldcard { padding: 12px 14px; background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.ldcard b { display: block; font-size: var(--fs-md); }
+.ldcard small { display: block; font-size: var(--fs-xs); color: var(--mute); margin-top: 3px; line-height: 1.45; }
+.ldmeta { display: flex; align-items: center; gap: 8px; margin-top: 9px; font-size: var(--fs-xs); color: var(--mute); }
+.ldmeta .sp { flex: 1; }
+.ldkind { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    padding: 1px 7px; border-radius: 999px; background: var(--ink); color: var(--mute); }
+.ldkind.compliance { background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad); }
+.ldkind.core { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+.ldkind.product { background: color-mix(in srgb, var(--c-books) 12%, transparent); color: var(--c-books); }
+.ldkind.skills { background: color-mix(in srgb, var(--ok) 13%, transparent); color: var(--ok); }
+.reader { background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 22px 16px; margin-bottom: 16px; }
+.rhead { display: flex; align-items: flex-start; gap: 14px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.rhead b { display: block; font-size: var(--fs-xl); letter-spacing: -.01em; }
+.rhead small { display: block; font-size: var(--fs-sm); color: var(--mute); margin-top: 2px; }
+.rhead .btn { margin-left: auto; flex: none; }
+.rbody { max-width: 74ch; font-size: var(--fs-md); line-height: 1.65; }
+.rbody h4 { font-size: var(--fs-md); margin: 22px 0 6px; }
+.rbody h4:first-child { margin-top: 0; }
+.rbody p { margin: 0 0 10px; }
+.rbody ul { margin: 0 0 12px; padding-left: 20px; }
+.rbody li { margin: 3px 0; }
+.rfoot { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px;
+    border-top: 1px solid var(--line); }
+.rfoot .tnote { flex: 1; margin: 0; }
+.ldcard { cursor: pointer; }
+.ldcard:hover { border-color: var(--accent); }
+.gflag { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); }
+.annhol { display: flex; align-items: center; gap: 7px; font-size: var(--fs-sm); color: var(--text);
+    padding: 8px 10px; background: color-mix(in srgb, var(--c-books) 7%, transparent); border: 1px solid color-mix(in srgb, var(--c-books) 28%, transparent); border-radius: var(--radius-sm); }
+.annholdates { padding: 2px 2px 4px; }
+/* The game keeps to ink and paper. The only colour in it is the green of a right answer
+   and the red of a wrong one - spent on nothing else, so they read at a glance. */
+.game { background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 22px 20px; margin-bottom: 16px; }
+.gintro { max-width: 74ch; margin: 0 0 14px; }
+.gmap { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.glevel { position: relative; display: block; text-align: left; font: inherit; color: var(--text);
+  background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  padding: 13px 15px 12px; cursor: pointer; }
+.glevel:hover:not(:disabled) { border-color: var(--text); }
+.glevel b { display: block; font-size: var(--fs-md); margin-top: 2px; }
+.glevel small { display: block; font-size: var(--fs-xs); color: var(--mute); margin-top: 2px; }
+.glevel .gnum { font-size: var(--fs-xs); font-weight: 700; color: var(--mute);
+  font-variant-numeric: tabular-nums; }
+.glevel .gstate { display: block; font-size: var(--fs-xs); color: var(--mute); margin-top: 9px;
+  text-transform: uppercase; letter-spacing: .05em; }
+.glevel.cleared { border-color: var(--text); }
+.glevel.cleared .gstate { color: var(--text); font-weight: 700; }
+.glevel.locked { opacity: .45; cursor: not-allowed; }
+.glevel.boss { grid-column: 1 / -1; }
+.ghud { display: flex; align-items: center; gap: 16px; font-size: var(--fs-sm); color: var(--mute);
+  margin-bottom: 10px; }
+.ghud .gsp { flex: 1; }
+.gstat b { color: var(--text); font-variant-numeric: tabular-nums; }
+.glives { display: inline-flex; gap: 3px; font-size: var(--fs-md); line-height: 1; }
+.glives i { font-style: normal; color: var(--line); }
+.glives i.on { color: var(--text); }
+.gbar { height: 5px; background: var(--track); border-radius: 999px; overflow: hidden; }
+.gbar i { display: block; height: 100%; background: var(--text); transition: width .3s ease; }
+.gq { font-size: var(--fs-xl); line-height: 1.35; letter-spacing: -.012em; font-weight: 600;
+  margin: 20px 0 16px; max-width: 58ch; }
+.gopts { display: grid; gap: 8px; max-width: 58ch; }
+.gopt { display: flex; align-items: center; gap: 11px; text-align: left; width: 100%;
+  font: inherit; font-size: var(--fs-md); color: var(--text); background: var(--bg);
+  border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; cursor: pointer; }
+.gopt span { flex: 1; }
+.gopt kbd { flex: none; font: inherit; font-size: var(--fs-xs); font-weight: 700; color: var(--mute);
+  border: 1px solid var(--line); border-radius: var(--r-sm); padding: 1px 6px; }
+.gopt em { font-style: normal; font-size: var(--fs-md); }
+.gopt:hover:not(:disabled) { border-color: var(--text); }
+.gopt:disabled { cursor: default; }
+.gopt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); animation: gsettle .3s ease; }
+.gopt.right kbd, .gopt.right em { color: var(--ok); border-color: var(--ok); }
+.gopt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); animation: gshake .32s; }
+.gopt.wrong kbd, .gopt.wrong em { color: var(--bad); border-color: var(--bad); }
+@keyframes gsettle { 0% { transform: scale(1); } 40% { transform: scale(1.018); } 100% { transform: scale(1); } }
+@keyframes gshake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-5px); }
+  45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
+.gblank { display: flex; gap: 8px; max-width: 58ch; }
+.ginput { flex: 1; font: inherit; font-size: var(--fs-md); color: var(--text); background: var(--bg);
+  border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 11px 14px; }
+.ginput:focus { outline: none; border-color: var(--text); }
+.gkey { margin: 12px 0 0; font-size: var(--fs-xs); }
+.gfb { max-width: 58ch; margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--line);
+  font-size: var(--fs-md); }
+.gfb b { font-size: var(--fs-md); }
+.gfb.right b { color: var(--ok); }
+.gfb.wrong b { color: var(--bad); }
+.gfb span { margin-left: 8px; font-weight: 600; }
+.gfb p { margin: 6px 0 0; color: var(--text); line-height: 1.55; }
+.gfb cite { display: block; font-style: normal; font-size: var(--fs-xs); color: var(--mute);
+  text-transform: uppercase; letter-spacing: .05em; margin-top: 6px; }
+.gfb .btn { margin-top: 12px; }
+.gover { max-width: 62ch; text-align: center; padding: 14px 0 4px; }
+.gover .gmark { display: block; font-size: var(--fs-3xl); line-height: 1; color: var(--bad); }
+.gover.won .gmark { color: var(--ok); }
+.gover b { display: block; font-size: var(--fs-xl); letter-spacing: -.015em; margin-top: 10px; }
+.gover p { margin: 6px 0 0; color: var(--mute); font-size: var(--fs-md); }
+.gacc { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+.gmissed { text-align: left; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.gmissed > b { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }
+.gmiss { display: grid; gap: 2px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-md); }
+.gmiss em { font-style: normal; font-weight: 600; }
+.gmiss cite { font-style: normal; font-size: var(--fs-xs); color: var(--mute);
+  text-transform: uppercase; letter-spacing: .05em; }
+.gacts { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+@media (max-width: 620px) { .gq { font-size: var(--fs-lg); } .gopt kbd { display: none; } }

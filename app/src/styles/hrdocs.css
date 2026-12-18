@@ -1,0 +1,60 @@
+/* Quasar · designed and built by Haze */
+/* HR › Documents: the form on the left, the A4 pages on the right, and only the pages on paper. */
+.hrkinds { display: flex; flex-wrap: wrap; gap: 6px; align-self: flex-end; }
+.hrcols { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: var(--s4); align-items: start; margin-bottom: var(--s4); }
+@media (max-width: 1100px) { .hrcols { grid-template-columns: 1fr; } }
+.hrform { padding: var(--s4); }
+.hrform textarea { resize: vertical; }
+.hrform input[readonly] { opacity: .7; }
+.hrnote { margin: 0 0 var(--s3); font-size: var(--fs-sm); color: var(--mute); }
+.hrnote.warn { color: var(--miss); }
+.hrsub { margin: var(--s4) 0 var(--s2); font-size: var(--fs-md); }
+.hrdeliv { font: inherit; font-size: var(--fs-xs); background: transparent; color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; }
+.hrpreview { display: flex; flex-direction: column; gap: var(--s3); overflow: auto; padding: var(--s3); border-radius: var(--radius); background: var(--line); }
+
+/* a page: A4 with 15mm margins, black on white whatever the theme */
+.hrsheet { box-sizing: border-box; flex: none; width: 210mm; height: 297mm; margin: 0 auto; padding: 14mm 16mm; overflow: hidden;
+  background: #fff; color: #111; box-shadow: 0 2px 12px rgb(0 0 0 / .25);
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 13.5px; line-height: 1.7; text-align: justify; }
+.hrsheet.flow { height: auto; min-height: 297mm; }
+.hrsheet h2 { margin: 10px 0 4px; font-size: 14.5px; font-weight: 700; }
+/* Legacy's letterhead: the name on the right, the mark and wordmark on the left, the brand's
+   blue-to-teal rule under it; the registration line and website in the footer of every sheet */
+.hrsheet { display: flex; flex-direction: column; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.hrsheet .hrhead { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 9px; margin-bottom: 14px; }
+.hrsheet .hrhead::after, .hrsheet .hrfoot::before { content: ''; position: absolute; inset-inline: 0; height: 3px; border-radius: 2px;
+  background: linear-gradient(90deg, #16E0C8, #1FA6E8 50%, #2E6BFF); }
+.hrsheet .hrhead::after { bottom: 0; }
+.hrsheet .hrco { display: flex; flex-direction: column; gap: 1px; }
+.hrsheet .hrco b { font-size: 17px; color: #0A0F1A; }
+.hrsheet .hrco small { font-size: 11.5px; color: #1F5FA8; }
+.hrsheet .hrlogo { display: flex; align-items: center; gap: 7px; flex: none; }
+.hrsheet .hrlogo img:first-child { height: 34px; width: auto; }
+.hrsheet .hrlogo img:last-child { height: 26px; width: auto; }
+.hrsheet .hrfoot { position: relative; display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 7px; font-size: 10.5px; line-height: 1.5; color: #555; text-align: start; }
+.hrsheet .hrfoot::before { top: 0; height: 1.5px; }
+.hrsheet.flow .hrfoot { margin-top: 18px; }
+.hrsheet h1 { margin: 4px 0 12px; text-align: center; font-size: 20px; font-weight: 700; color: #0A0F1A; }
+.hrsheet p { margin: 0 0 7px; }
+.hrsheet .hrsmall { margin-top: 14px; font-size: 11px; color: #333; }
+.hrsheet .hrrow { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid #111; border-bottom: 0; }
+.hrsheet .hrrow:not(:has(+ .hrrow)) { border-bottom: 1px solid #111; margin-bottom: 10px; }
+.hrsheet .hrrow span { padding: 3px 10px; }
+.hrsheet .hrrow span + span { border-inline-start: 1px solid #111; }
+.hrsheet .hrsign { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 28px; margin-top: 22px; }
+.hrsheet .hrsign > div { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid #111; }
+
+/* paper: only the pages, one sheet each */
+.hrprint { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm 16mm; }
+  body > *:not(.hrprint) { display: none !important; }
+  .hrprint { display: block; }
+  /* the page margins come from @page, so a contract that runs on keeps them on every sheet */
+  .hrprint .hrsheet { width: auto; height: auto; min-height: 0; padding: 0; overflow: visible; box-shadow: none; margin: 0; break-after: page; }
+  .hrprint .hrsheet h2 { break-after: avoid; }
+  .hrprint .hrsign { break-inside: avoid; }
+  .hrprint .hrsheet:last-child { break-after: auto; }
+  /* a one-page document fills the printable area, so its footer sits at the foot of the sheet */
+  .hrprint .hrsheet:not(.flow) { height: 268mm; overflow: hidden; }
+}

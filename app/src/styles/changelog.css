@@ -1,0 +1,45 @@
+/* Quasar · designed and built by Haze */
+/* IT › Change log: tabs per log, a header, filters, and a month-by-month timeline. */
+
+/* each type one colour, for its tag and its filter chip */
+.k-new      { --kc: var(--ok); }
+.k-improved { --kc: var(--accent); }
+.k-fixed    { --kc: var(--miss); }
+.k-removed  { --kc: var(--mute); }
+.k-security { --kc: var(--bad); }
+
+.segadd { border: 0; background: transparent; color: var(--accent); font-size: var(--fs-md); font-weight: 500; padding: 0 12px; min-height: 34px; border-radius: var(--r-sm); cursor: pointer; white-space: nowrap; }
+.segadd:hover { background: var(--chrome); }
+
+.loghead { display: flex; align-items: center; gap: 8px; margin: var(--s2) 0 var(--s4); flex-wrap: wrap; }
+.loghead > div { flex: 1; min-width: 200px; }
+.loghead h2 { font-size: var(--fs-lg); }
+.loghead a, .loghead small { font-size: var(--fs-sm); }
+
+.kindchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.kindchips .fchip.on[class*="k-"] { background: var(--kc); color: var(--bg); }
+
+/* the timeline */
+.clmonth h3 { margin: var(--s5) 0 var(--s3); font-size: var(--fs-sm); font-weight: 600; color: var(--mute); }
+.cllist { list-style: none; margin: 0; padding: 0; gap: 8px; }
+.clentry { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s4); padding: var(--s4); background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius); }
+.clday { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 2px; }
+.clday b { font-size: var(--fs-2xl); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.clday span { margin-top: 4px; font-size: var(--fs-xs); color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+.clbody { min-width: 0; }
+.cltop { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.kind { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 600;
+  background: color-mix(in srgb, var(--kc) 14%, transparent); color: var(--kc); }
+.kind::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ver { padding: 2px 8px; border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 500; font-variant-numeric: tabular-nums; background: var(--raise); color: var(--mute); }
+.clbody h4 { font-size: var(--fs-lg); font-weight: 600; }
+.clbody p { margin: 6px 0 0; font-size: var(--fs-md); line-height: 1.6; color: var(--mute); white-space: pre-wrap; max-width: 80ch; }
+.clfoot { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.clfoot small { flex: 1; }
+.clempty { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 40px 16px; text-align: center; color: var(--mute);
+  background: var(--chrome); border: 1px dashed var(--hair); border-radius: var(--radius); }
+
+@media (max-width: 760px) {
+  .clentry { grid-template-columns: 44px minmax(0, 1fr); gap: var(--s3); padding: var(--s3); }
+  .clday b { font-size: var(--fs-xl); }
+}

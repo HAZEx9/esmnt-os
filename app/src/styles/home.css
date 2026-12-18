@@ -1,0 +1,98 @@
+/* Quasar · designed and built by Haze */
+/* Home: a greeting, your day as a row of figures beside your notifications, then every app
+   you can open, grouped, each in its group's colour. */
+
+.homehead { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s5); }
+.homehead > div { flex: 1; min-width: 240px; }
+.homehead h1 { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -.01em; }
+.homehead p { margin: 4px 0 0; color: var(--mute); font-size: var(--fs-md); }
+.homehead .tstate { font-size: var(--fs-sm); padding: 5px 12px; }
+
+.hometop { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: var(--s4); align-items: stretch; margin-bottom: var(--s6); }
+.homestats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-content: start; }
+.hstat { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--chrome); color: var(--text); font: inherit; text-align: left; cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); animation: rise var(--t-mid) var(--ease) both; }
+.hstat:hover { border-color: var(--hair); transform: translateY(-1px); }
+.hstat span { font-size: var(--fs-sm); color: var(--mute); }
+.hstat b { font-size: var(--fs-2xl); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.hstat small { font-size: var(--fs-xs); color: var(--mute); }
+.hstat.bad small { color: var(--bad); font-weight: 600; }
+
+.homenotes { display: flex; flex-direction: column; padding: 14px 8px 8px; min-height: 0; }
+.homenotes header { display: flex; align-items: center; gap: 8px; padding: 0 8px 8px; }
+.homenotes h2 { flex: 1; display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-md); }
+.homenotes h2 .ic { width: 16px; height: 16px; color: var(--mute); }
+.homenotes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.hnote { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; width: 100%; padding: 8px; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--t-fast); }
+.hnote:hover { background: var(--raise); }
+.hnote .dot { width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--badge); }
+.hnote.read .dot { background: transparent; }
+.hnote b { display: block; font-size: var(--fs-sm); font-weight: 600; }
+.hnote.read b { font-weight: 500; color: var(--mute); }
+.hnote small { display: block; font-size: var(--fs-xs); color: var(--mute); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.hnote time { font-size: var(--fs-xs); color: var(--mute); white-space: nowrap; }
+
+.homesechead { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--s3); }
+.homesechead h2 { flex: 1; margin: 0; font-size: var(--fs-lg); font-weight: 600; }
+
+/* quick links: big tiles you choose, in your order */
+.pins { margin-bottom: var(--s6); }
+.pingrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s3); }
+.pin { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--chrome); animation: rise var(--t-mid) var(--ease) both;
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), opacity var(--t-fast); }
+.pin:hover { border-color: color-mix(in srgb, var(--gt) 50%, var(--line)); }
+.pin:not(.add):hover { transform: translateY(-1px); }
+.pinmain { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.pintext { flex: 1; min-width: 0; }
+.pintext b { display: block; font-size: var(--fs-md); font-weight: 600; }
+.pintext small { display: block; font-size: var(--fs-xs); color: var(--mute); }
+.pin .navcount { flex: none; }
+.pins.editing .pin:not(.add) { cursor: grab; border-style: dashed; }
+.pins.editing .pinmain { cursor: grab; padding-bottom: 48px; }
+.pin.dragging { opacity: .4; }
+.pinctl { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; gap: 4px; }
+.pinctl .iconbtn { width: 30px; height: 30px; min-height: 0; border: 1px solid var(--line); background: var(--ink); font-size: var(--fs-lg); }
+.pinctl .iconbtn:disabled { opacity: .35; }
+.pinctl .unpin { margin-left: auto; font-size: var(--fs-sm); color: var(--bad); }
+.pin.add { display: grid; place-items: center; min-height: 70px; padding: 14px; border-style: dashed; background: none; color: var(--mute); font: inherit; font-size: var(--fs-sm); text-align: center; }
+button.pin.add { cursor: pointer; }
+
+.appicon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px;
+  background: color-mix(in srgb, var(--gt) 17%, transparent); color: color-mix(in srgb, var(--gt) 82%, var(--text)); }
+.appicon .ic { width: 20px; height: 20px; }
+
+/* the add tile in Customise, and the picker it opens */
+.pinaddwrap { position: relative; }
+.pinadd { width: 100%; height: 100%; cursor: pointer; color: var(--accent); font-weight: 500; }
+.pinadd:hover, .pinadd.open { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.picker { position: absolute; bottom: calc(100% + 8px); left: 0;   /* opens upwards, so the bottom of the page never cuts it off */ z-index: 30; width: 320px; max-width: calc(100vw - 32px); display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--chrome); box-shadow: var(--shadow); transform-origin: bottom left; animation: grow var(--t-fast) var(--ease) both; }
+.pksearch { display: flex; align-items: center; gap: 8px; margin: 10px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--ink); color: var(--mute); }
+.pksearch:focus-within { border-color: var(--accent); }
+.pksearch .ic { width: 15px; height: 15px; flex: none; }
+.pksearch input { flex: 1; min-width: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-sm); outline: none; }
+.pklist { max-height: 340px; overflow-y: auto; padding: 0 6px 8px; }
+.pkgroup h4 { margin: 8px 8px 4px; font-size: var(--fs-xs); font-weight: 600; color: color-mix(in srgb, var(--gt) 70%, var(--mute)); }
+.pkrow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border: 0; border-radius: var(--radius-sm); background: none;
+  color: var(--text); font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer; transition: background-color var(--t-fast); }
+.pkrow:hover:not(:disabled) { background: color-mix(in srgb, var(--gt) 9%, var(--raise)); }
+.pkrow:disabled { opacity: .45; cursor: default; }
+.pkicon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 8px;
+  background: color-mix(in srgb, var(--gt) 17%, transparent); color: color-mix(in srgb, var(--gt) 82%, var(--text)); }
+.pkicon .ic { width: 15px; height: 15px; }
+.pkname { flex: 1; min-width: 0; }
+.pkstate { font-size: var(--fs-xs); color: var(--mute); opacity: 0; transition: opacity var(--t-fast); }
+.pkrow:hover .pkstate { opacity: 1; color: var(--accent); }
+.pkrow.on .pkstate { opacity: 1; color: var(--ok); }
+.pkfull { margin: 0; padding: 8px 14px 12px; font-size: var(--fs-xs); color: var(--mute); border-top: 1px solid var(--line); }
+
+@media (max-width: 1100px) {
+  .hometop { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .homestats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homesechead { flex-wrap: wrap; }
+}

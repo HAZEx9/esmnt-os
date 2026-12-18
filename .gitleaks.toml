@@ -1,0 +1,8 @@
+# The Identity Platform browser key in app/.env is public by design (every web app ships it);
+# it is locked down by API and referrer restrictions on Google Cloud, not by secrecy.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "public browser config"
+paths = ['''app/\.env$''']

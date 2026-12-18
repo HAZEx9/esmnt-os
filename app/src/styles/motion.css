@@ -1,0 +1,95 @@
+/* Quasar · designed and built by Haze */
+/* Motion. Short and quiet: things arrive by fading up a few pixels, menus and dialogs grow
+   from where they open, status changes cross-fade, and a figure that changes gives a small
+   pop. Three durations and one curve, so everything moves alike. All of it is switched off
+   by the reduced-motion rule in base.css. */
+:root {
+  --ease: cubic-bezier(.2, .8, .2, 1);        /* quick start, soft landing */
+  --t-fast: 120ms;   /* presses, hovers */
+  --t-mid: 200ms;    /* menus, pills, rows */
+  --t-slow: 320ms;   /* pages, dialogs */
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grow { from { opacity: 0; transform: scale(.96) translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes toastin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes numpop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* ---- a page arriving ---- */
+/* height, not min-height: pages that fill the screen (the floor plan) size themselves as 100% of
+   this box, which only works when it has a real height. Taller pages overflow it and the stage
+   scrolls them as before. */
+.pagein { animation: rise var(--t-slow) var(--ease) both; height: 100%; }
+
+/* ---- rows arriving: the first few step in one after another, anything added later fades up ---- */
+.tlist > *, .annlist > *, .belllist > *, .sk-list > *, .tklist > *, .lb > *, .occlist > *, .qlist > * {
+  animation: rise var(--t-mid) var(--ease) both;
+}
+.tlist > :nth-child(2), .annlist > :nth-child(2) { animation-delay: 30ms; }
+.tlist > :nth-child(3), .annlist > :nth-child(3) { animation-delay: 60ms; }
+.tlist > :nth-child(4), .annlist > :nth-child(4) { animation-delay: 90ms; }
+.tlist > :nth-child(5), .annlist > :nth-child(5) { animation-delay: 120ms; }
+.tlist > :nth-child(n+6), .annlist > :nth-child(n+6) { animation-delay: 150ms; }
+.card, .vchart { animation: fade var(--t-slow) var(--ease) both; }
+
+/* ---- menus, dialogs, toasts ---- */
+.accpanel, .bellpanel { animation: grow var(--t-mid) var(--ease) both; transform-origin: bottom left; }
+.askscrim { animation: fade var(--t-mid) ease both; }
+.askcard { animation: grow var(--t-slow) var(--ease) both; }
+.toast { animation: toastin var(--t-mid) var(--ease) both; }
+details[open] > :not(summary) { animation: rise var(--t-mid) var(--ease) both; }
+
+/* ---- state changes cross-fade instead of snapping ---- */
+.tstate, .st, .badge, .pill, .tag, .chip, .satbtn, .fchip, .brkbtn, .marker, .sideitem, .bell, .nrow .dot {
+  transition: background-color var(--t-mid) var(--ease), color var(--t-mid) var(--ease),
+    border-color var(--t-mid) var(--ease), opacity var(--t-mid) var(--ease);
+}
+.btn { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), opacity var(--t-fast); }
+.btn:active:not(:disabled), .satbtn:active, .fchip:active, .brkbtn:active, .chip:active { transform: scale(.97); }
+
+/* ---- data arriving ---- */
+/* chart bars grow up from the baseline, breakdown bars fill from the left */
+.cbar { transform-box: fill-box; transform-origin: 50% 100%; animation: barup 600ms var(--ease) both; }
+.pnlbar i { transform-origin: left center; animation: barx 600ms var(--ease) both; }
+@keyframes barup { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes barx { from { transform: scaleX(0); } to { transform: none; } }
+
+/* status pills: a new state pops in; someone on shift or on a break carries a breathing dot */
+.tstate { animation: pillin var(--t-mid) var(--ease) both; }
+@keyframes pillin { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+.tstate.in, .tstate.brk { display: inline-flex; align-items: center; gap: 6px; }
+.tstate.in::before, .tstate.brk::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; flex: none; background: currentColor;
+  animation: live 2s ease-in-out infinite;
+}
+@keyframes live {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 50%, transparent); }
+  60% { box-shadow: 0 0 0 5px transparent; }
+}
+
+/* a figure that changes: keyed in the markup so it re-mounts and pops */
+.numpop { animation: numpop var(--t-slow) var(--ease); }
+b.numpop, span.numpop:not(.bellcount) { display: inline-block; }   /* transforms need a box */
+
+/* ---- skeletons ---- */
+.sk {
+  border-radius: var(--r-sm);
+  background: linear-gradient(90deg, var(--raise) 25%, color-mix(in srgb, var(--raise) 60%, var(--hair)) 50%, var(--raise) 75%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skel { pointer-events: none; }
+.sk-title { height: 26px; width: 28%; margin-bottom: 10px; }
+.sk-line { height: 12px; margin: 6px 0; }
+.sk-line.sm { height: 10px; }
+.sk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--s3); margin: var(--s5) 0; }
+.sk-card { height: 96px; border-radius: var(--radius); }
+.sk-list { display: flex; flex-direction: column; gap: var(--s2); }
+.sk-row { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius); }
+.sk-dot { width: 30px; height: 30px; border-radius: 50%; flex: none; }
+.sk-col { flex: 1; }
+
+/* ---- a row that exists only on screen until the server answers ---- */
+[data-pending="true"] { opacity: .6; }
