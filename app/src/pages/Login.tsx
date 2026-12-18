@@ -126,7 +126,6 @@ export function Login() {
           {body}
           {err && <p className="signerr" role="alert">{err}</p>}
         </form>
-        <p className="signfoot sxfoot">One console for the company and every product &middot; {BRAND.company.web}</p>
       </div>
     </div>
   )
