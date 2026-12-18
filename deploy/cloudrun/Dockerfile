@@ -10,7 +10,7 @@ COPY dist/index.html dist/index.html
 RUN node csp.mjs dist security-headers.conf
 
 # nginx-unprivileged: the same nginx, running as a non-root user (uid 101) on port 8080.
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 USER root
 # Serve the PWA manifest with its proper type.
 RUN grep -q webmanifest /etc/nginx/mime.types || sed -i 's#^}#    application/manifest+json webmanifest;\n}#' /etc/nginx/mime.types
