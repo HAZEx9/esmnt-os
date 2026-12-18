@@ -17,14 +17,14 @@ export function BrandMark({ className = '', play = '', onEnd }: { className?: st
   return (
     <span className={`qmark bmark ${play} ${className}`} aria-hidden="true">
       <svg viewBox={SYMBOL_VIEWBOX} onAnimationEnd={e => { if ((e.target as Element).classList?.contains('bsym')) onEnd?.() }}>
-        <StarParts play={play} />
+        <StarParts />
       </svg>
     </span>
   )
 }
 
 /* The drawing inside a BrandMark, shared with the lockup (which nests it in its own svg). */
-function StarParts(_: { play: Play }) {
+function StarParts() {
   return (
     <>
       <path className="bglow" d={SYMBOL_D} fill={VIOLET} />
@@ -78,7 +78,7 @@ export function EsmntOsLockup({ className = '', play = '', symbol = true, onEnd 
         </defs>
         {symbol && (
           <svg className={`bmark ${play}`} x="2" y="3" width="304" height="330" viewBox={SYMBOL_VIEWBOX} overflow="visible">
-            <StarParts play={play} />
+            <StarParts />
           </svg>
         )}
         <g className="lword">
