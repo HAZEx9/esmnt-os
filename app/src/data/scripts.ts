@@ -16,9 +16,9 @@ const fail = (error: { message: string } | null) => { if (error) throw new Error
 
 /** may change the scripts and the Tree */
 export const canEditScripts = (me: Me) => me.can.owner || me.can.full || me.can.supervise
-/** sees the Tree button: owners, and whoever's role opens the Sales pages */
+/** sees the Tree button: owners, managers, and whoever's role includes Scripts & rebuttals */
 export const seesTree = (me: Me) =>
-  me.can.owner || canEditScripts(me) || (me.pages ? me.pages.has('/sales/scripts') || me.pages.has('/sales/pipeline') : /sales|agent|closer|opener/i.test(me.person?.title ?? ''))
+  me.can.owner || canEditScripts(me) || (me.pages ? me.pages.has('/sales/scripts') : /sales|agent|closer|opener/i.test(me.person?.title ?? ''))
 
 /* the starter, built once per load so its ids stay put while you look at it */
 let starter: { nodes: TreeNode[]; play: PlayEntry[] } | null = null
