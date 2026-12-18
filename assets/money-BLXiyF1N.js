@@ -1,0 +1,1 @@
+import"./index-BmctJvlN.js";var e=new Intl.NumberFormat(`en-US`,{minimumFractionDigits:2,maximumFractionDigits:2});function t(t,n=`JOD`){return`${e.format(Math.round((+t||0)*100)/100)} ${n}`}var n=e=>t(e,`USD`),r=e=>`${Math.round(e*1e3)/10}%`;export{r as n,n as r,t};

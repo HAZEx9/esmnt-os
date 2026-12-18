@@ -1,0 +1,1 @@
+import{Ti as e,Ur as t}from"./index-BmctJvlN.js";var n=e();function r({value:e,onChange:r,label:i=`Person`}){let a=t();return a.can.full?(0,n.jsxs)(`label`,{className:`tpick`,children:[(0,n.jsx)(`span`,{children:i}),(0,n.jsx)(`select`,{value:e,onChange:e=>r(e.target.value),children:a.people.map(e=>(0,n.jsx)(`option`,{value:e.id,children:e.name},e.id))})]}):null}export{r as t};

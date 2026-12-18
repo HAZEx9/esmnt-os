@@ -1,0 +1,1 @@
+var e=`/assets/floorplan-B7xCEucC.png`;export{e as t};
