@@ -98,7 +98,6 @@ export function Login() {
     body = (
       <>
         <p className="signeyebrow">ESMNT staff</p>
-        <h1 className="signh">Welcome back to <span className="grad">ESMNT OS.</span></h1>
         <p className="signsub">Sign in to run the company and every product.</p>
         <label className="field"><span>Email</span>
           <input type="email" autoComplete="username" inputMode="email" placeholder={BRAND.company.emailPlaceholder} value={email} onChange={e => setEmail(e.target.value)} autoFocus /></label>
