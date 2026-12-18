@@ -49,7 +49,6 @@ const SalesSettings = page(() => import('./pages/sales/SalesSettings'), 'SalesSe
 const Scripts = page(() => import('./pages/sales/Scripts'), 'Scripts')
 const Conduct = page(() => import('./pages/hr/Conduct'), 'Conduct')
 const Documents = page(() => import('./pages/hr/Documents'), 'Documents')
-const Learning = page(() => import('./pages/hr/Learning'), 'Learning')
 const Owed = page(() => import('./pages/books/Owed'), 'Owed')
 const Pnl = page(() => import('./pages/books/Pnl'), 'Pnl')
 const MoneyOut = page(() => import('./pages/books/MoneyOut'), 'MoneyOut')
@@ -115,7 +114,6 @@ const BUILT: Record<string, ReactNode> = {
   '/it/changelog': <Changelog />,
   '/hr/conduct': <Conduct />,
   '/hr/documents': <Documents />,
-  '/hr/learning': <Learning />,
   '/books/owed': <Owed />,
   '/books/pnl': <Pnl />,
   '/books/money-out': <MoneyOut />,

@@ -84,7 +84,6 @@ export const GROUPS: Group[] = [
     { path: '/hr/conduct', name: 'Conduct', icon: 'board' },
     /* contracts, warnings and letters, filled from the HR file: personal details, so full access only */
     { path: '/hr/documents', name: 'Documents', icon: 'sheet', locked: notFull },
-    { path: '/hr/learning', name: 'L&D', icon: 'book' },
     { path: '/hr/timesheet', name: 'Timesheet', icon: 'sheet' },
     { path: '/hr/leave', name: 'Leave', icon: 'leaf' },
     /* candidates are not staff: only whoever runs the floor sees them */

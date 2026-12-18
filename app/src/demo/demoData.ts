@@ -449,14 +449,14 @@ export function seedTables(): Tables {
 
   /* ---------------------------------------------------------------- roles (as the migration seeds them) */
   const AGENT_PAGES = ['/ops/today', '/ops/occupancy', '/ops/plus', '/ops/commission', '/ops/wheel', '/ops/announcements',
-    '/hr/directory', '/hr/conduct', '/hr/learning', '/hr/timesheet', '/hr/leave', '/books/owed', '/books/docs',
+    '/hr/directory', '/hr/conduct', '/hr/timesheet', '/hr/leave', '/books/owed', '/books/docs',
     '/it/floor-plan', '/it/tickets', '/it/changelog', '/admin/appearance']
   const roles = [
     { id: 'agent', name: 'Agent', description: 'Sales agents on the floor: their own day, deals, pay and leave.', pages: AGENT_PAGES, powers: [], sort: 1 },
     { id: 'team-lead', name: 'Team lead', description: 'Runs a team on the floor: approves leave and commission, sets Training and Meeting.',
       pages: [...AGENT_PAGES, '/books/payroll', '/books/approvals'], powers: ['full', 'supervise', 'announce'], sort: 2 },
-    { id: 'hr', name: 'HR', description: 'People, conduct, leave, learning and recruitment.',
-      pages: ['/ops/today', '/ops/announcements', '/hr/directory', '/hr/conduct', '/hr/learning', '/hr/timesheet', '/hr/leave', '/hr/recruitment', '/hr/people', '/books/docs', '/it/changelog', '/admin/appearance'],
+    { id: 'hr', name: 'HR', description: 'People, conduct, leave and recruitment.',
+      pages: ['/ops/today', '/ops/announcements', '/hr/directory', '/hr/conduct', '/hr/timesheet', '/hr/leave', '/hr/recruitment', '/hr/people', '/books/docs', '/it/changelog', '/admin/appearance'],
       powers: ['full', 'announce'], sort: 3 },
     { id: 'payroll', name: 'Payroll', description: 'Pay, commission and the books.',
       pages: ['/ops/today', '/ops/commission', '/hr/directory', '/hr/timesheet', '/hr/leave', '/books/owed', '/books/pnl', '/books/money-out', '/books/payroll', '/books/approvals', '/books/docs', '/it/changelog', '/admin/appearance'],
